@@ -2,11 +2,68 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://metron-project.github.io/blog</id>
     <title>The Metron Project Blog</title>
-    <updated>2026-11-01T00:00:00.000Z</updated>
+    <updated>2026-11-28T12:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://metron-project.github.io/blog"/>
     <subtitle>The Metron Project Blog</subtitle>
     <icon>https://metron-project.github.io/img/favicon.ico</icon>
+    <entry>
+        <title type="html"><![CDATA[Captain America Volume Numbers Have Changed]]></title>
+        <id>https://metron-project.github.io/blog/captain-america-volumes</id>
+        <link href="https://metron-project.github.io/blog/captain-america-volumes"/>
+        <updated>2026-11-28T12:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Metron had the wrong volume numbers for most of the Captain America series. A user reported it: the 1996 series was listed as volume 3, but its own covers say volume 2. The mistake carried through every Captain America series after it. I've fixed this today. If you've tagged any Captain America digital comics with Metron data, please read this before you re-tag them.]]></summary>
+        <content type="html"><![CDATA[<p>Metron had the wrong volume numbers for most of the Captain America series. A user <a href="https://github.com/Metron-Project/metron/issues/678" target="_blank" rel="noopener noreferrer" class="">reported it</a>: the 1996 series was listed as volume 3, but its own covers say volume 2. The mistake carried through every Captain America series after it. I've fixed this today. If you've tagged any Captain America digital comics with Metron data, please read this before you re-tag them.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-was-wrong">What Was Wrong<a href="https://metron-project.github.io/blog/captain-america-volumes#what-was-wrong" class="hash-link" aria-label="Direct link to What Was Wrong" title="Direct link to What Was Wrong" translate="no">​</a></h2>
+<p>The problem was the short <a href="https://metron.cloud/series/captain-america-1954/" target="_blank" rel="noopener noreferrer" class="">1954 Captain America series</a>, which ran for three issues. Metron counted it as its own volume, so every series after it was numbered one higher than it should be. The <a href="https://www.comics.org/series/12466/" target="_blank" rel="noopener noreferrer" class="">Grand Comics Database</a> and the indicia printed in the comics both use the lower numbers.</p>
+<p>The 1954 series and the 1968 series both call themselves volume 1, so they can't both be volume 1 in Metron. I've set the 1954 series to <strong>volume 0</strong> and added a note to that series explaining why. The later series move down by one:</p>
+<table><thead><tr><th>Series</th><th style="text-align:center">Old Volume</th><th style="text-align:center">New Volume</th></tr></thead><tbody><tr><td><a href="https://metron.cloud/series/captain-america-1954/" target="_blank" rel="noopener noreferrer" class="">Captain America (1954)</a></td><td style="text-align:center">1</td><td style="text-align:center">0</td></tr><tr><td><a href="https://metron.cloud/series/captain-america-1968/" target="_blank" rel="noopener noreferrer" class="">Captain America (1968)</a></td><td style="text-align:center">2</td><td style="text-align:center">1</td></tr><tr><td><a href="https://metron.cloud/series/captain-america-1996/" target="_blank" rel="noopener noreferrer" class="">Captain America (1996)</a></td><td style="text-align:center">3</td><td style="text-align:center">2</td></tr><tr><td><a href="https://metron.cloud/series/captain-america-1998/" target="_blank" rel="noopener noreferrer" class="">Captain America (1998)</a></td><td style="text-align:center">4</td><td style="text-align:center">3</td></tr><tr><td><a href="https://metron.cloud/series/captain-america-2002/" target="_blank" rel="noopener noreferrer" class="">Captain America (2002)</a></td><td style="text-align:center">5</td><td style="text-align:center">4</td></tr><tr><td><a href="https://metron.cloud/series/captain-america-2005/" target="_blank" rel="noopener noreferrer" class="">Captain America (2005)</a></td><td style="text-align:center">6</td><td style="text-align:center">5</td></tr><tr><td><a href="https://metron.cloud/series/captain-america-2011/" target="_blank" rel="noopener noreferrer" class="">Captain America (2011)</a></td><td style="text-align:center">7</td><td style="text-align:center">6</td></tr><tr><td><a href="https://metron.cloud/series/captain-america-2013/" target="_blank" rel="noopener noreferrer" class="">Captain America (2013)</a></td><td style="text-align:center">8</td><td style="text-align:center">7</td></tr><tr><td><a href="https://metron.cloud/series/captain-america-2017/" target="_blank" rel="noopener noreferrer" class="">Captain America (2017)</a></td><td style="text-align:center">9</td><td style="text-align:center">8</td></tr><tr><td><a href="https://metron.cloud/series/captain-america-2018/" target="_blank" rel="noopener noreferrer" class="">Captain America (2018)</a></td><td style="text-align:center">10</td><td style="text-align:center">9</td></tr><tr><td><a href="https://metron.cloud/series/captain-america-2022/" target="_blank" rel="noopener noreferrer" class="">Captain America (2022)</a></td><td style="text-align:center">11</td><td style="text-align:center">10</td></tr><tr><td><a href="https://metron.cloud/series/captain-america-2023-1/" target="_blank" rel="noopener noreferrer" class="">Captain America (2023)</a></td><td style="text-align:center">12</td><td style="text-align:center">11</td></tr><tr><td><a href="https://metron.cloud/series/captain-america-2023-1/" target="_blank" rel="noopener noreferrer" class="">Captain America (2023)</a></td><td style="text-align:center">13</td><td style="text-align:center">12</td></tr><tr><td><a href="https://metron.cloud/series/captain-america-2025/" target="_blank" rel="noopener noreferrer" class="">Captain America (2025)</a></td><td style="text-align:center">14</td><td style="text-align:center">13</td></tr></tbody></table>
+<p>The series names, years, and Metron IDs haven't changed. Only the volume numbers have.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="if-you-mirror-the-database">If You Mirror the Database<a href="https://metron-project.github.io/blog/captain-america-volumes#if-you-mirror-the-database" class="hash-link" aria-label="Direct link to If You Mirror the Database" title="Direct link to If You Mirror the Database" translate="no">​</a></h2>
+<p>You don't need to do anything. Along with the volume change, the <code>modified</code> timestamp has been updated on each affected series and on every issue in those series, so the next time you sync with the <code>modified_gt</code> filter you'll get the corrected data:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">GET /api/series/?modified_gt=2026-11-27T00:00:00Z</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">GET /api/issue/?modified_gt=2026-11-27T00:00:00Z</span><br></div></code></pre></div></div>
+<p>If you haven't set up incremental syncing yet, the <a class="" href="https://metron-project.github.io/blog/api-best-practices#use-modified_gt-for-incremental-sync">API best practices post</a> explains how.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="if-you-tag-digital-comics">If You Tag Digital Comics<a href="https://metron-project.github.io/blog/captain-america-volumes#if-you-tag-digital-comics" class="hash-link" aria-label="Direct link to If You Tag Digital Comics" title="Direct link to If You Tag Digital Comics" translate="no">​</a></h2>
+<p>This is where you need to be careful. Any Captain America comic you tagged before today has the old volume number in its <code>ComicInfo.xml</code> or <code>MetronInfo.xml</code>. The old numbers now point to different series. For example, a comic from the 1998 series is tagged volume 4, but volume 4 is now the 2002 series.</p>
+<p>This matters if your tagger, reader, or library manager uses the series name and volume to match comics. It can match a comic to the wrong series, and if your files are named or sorted by volume, renaming them can <strong>overwrite comics you already have</strong>. <code>Captain America v3 #1</code> used to be the 1996 series. Now it's the 1998 series, and the 1996 issue becomes <code>Captain America v2 #1</code>.</p>
+<p>To stay safe:</p>
+<ol>
+<li class=""><strong>Back up your Captain America files</strong> before changing anything.</li>
+<li class=""><strong>Fix one series at a time, starting with the oldest.</strong> Do 1954 first, then 1996, then 1998, and so on. Each fix frees the volume number that the next series needs, so no two series have the same volume number at any point.</li>
+<li class=""><strong>Preview first.</strong> Check what would be written before writing it.</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixing-your-files-with-comicbox">Fixing Your Files with Comicbox<a href="https://metron-project.github.io/blog/captain-america-volumes#fixing-your-files-with-comicbox" class="hash-link" aria-label="Direct link to Fixing Your Files with Comicbox" title="Direct link to Fixing Your Files with Comicbox" translate="no">​</a></h2>
+<p>If you'd rather just change the volume number without re-tagging, or you use comicbox already, that works too. <a href="https://github.com/ajslater/comicbox" target="_blank" rel="noopener noreferrer" class="">Comicbox</a> is a command line tool (and the metadata engine behind the <a href="https://github.com/ajslater/codex" target="_blank" rel="noopener noreferrer" class="">Codex</a> comic reader) that reads and writes ComicInfo.xml, MetronInfo.xml, and other metadata formats. It can change a single field without touching anything else in the comic. Install it with:</p>
+<div class="language-sh codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-sh codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">pipx install comicbox</span><br></div></code></pre></div></div>
+<p>Say your Captain America (1996) comics are in their own folder. First, see what comicbox would write without changing anything:</p>
+<div class="language-sh codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-sh codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">comicbox --dry-run -p -m "{volume: 2}" -w keep --recurse "Captain America (1996)/"</span><br></div></code></pre></div></div>
+<p>If that looks right, run it without <code>--dry-run</code>:</p>
+<div class="language-sh codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-sh codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">comicbox -m "{volume: 2}" -w keep --recurse "Captain America (1996)/"</span><br></div></code></pre></div></div>
+<p><code>-m "{volume: 2}"</code> sets the volume to 2, and <code>-w keep</code> writes it back in every metadata format the comic already has, so both your ComicInfo.xml and MetronInfo.xml get updated. Repeat this for each series in the table above, from oldest to newest, using the new volume number for each series.</p>
+<p>Comicbox can also re-tag comics online from Metron, using an API token from your Metron account page:</p>
+<div class="language-sh codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-sh codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">comicbox -o metron --auth metron:YOUR_TOKEN "Captain America (1996)/Captain America #001 (1996).cbz"</span><br></div></code></pre></div></div>
+<p>That re-tags the whole comic, not just the volume, so use the <code>-m</code> approach above if you only want to fix the volume number.</p>
+<p>Whatever tool you use, only run it on folders you know hold a single series. Comicbox will set the same volume on every file you give it.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="re-tagging-with-metron-tagger">Re-tagging with Metron-Tagger<a href="https://metron-project.github.io/blog/captain-america-volumes#re-tagging-with-metron-tagger" class="hash-link" aria-label="Direct link to Re-tagging with Metron-Tagger" title="Direct link to Re-tagging with Metron-Tagger" translate="no">​</a></h2>
+<p>If you want to pull the corrected data straight from Metron, I'd recommend <a href="https://github.com/Metron-Project/metron-tagger" target="_blank" rel="noopener noreferrer" class="">Metron-Tagger</a>, our own tagging tool. Install it with:</p>
+<div class="language-sh codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-sh codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">pipx install metron-tagger</span><br></div></code></pre></div></div>
+<p>Comics that Metron-Tagger has already tagged have their Metron issue ID in their metadata, so it can look them up again without searching. It only re-downloads an issue if the issue has changed since the comic was tagged. Since every issue in these series has been updated, it will pick up the new volume numbers:</p>
+<div class="language-sh codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-sh codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">metron-tagger -om "Captain America (1996)/"</span><br></div></code></pre></div></div>
+<p><code>-o</code> re-tags the comics online and <code>-m</code> writes MetronInfo.xml. Add <code>-c</code> if you also keep ComicInfo.xml in your comics. <strong>Leave out <code>-r</code> (rename) and <code>-s</code> (sort) for now.</strong> Rename and sort one series at a time once all of your Captain America comics have their new volume numbers, so files from different series don't collide.</p>
+<p>If you run into problems or see another series with the same kind of volume problem, please <a href="https://github.com/Metron-Project/metron/issues" target="_blank" rel="noopener noreferrer" class="">open an issue</a>.</p>]]></content>
+        <author>
+            <name>Brian Pepple</name>
+            <uri>https://github.com/bpepple</uri>
+        </author>
+        <category label="comic" term="comic"/>
+        <category label="database" term="database"/>
+        <category label="metron" term="metron"/>
+        <category label="series" term="series"/>
+        <category label="api" term="api"/>
+        <category label="tagging" term="tagging"/>
+        <category label="metrontagger" term="metrontagger"/>
+        <category label="comicbox" term="comicbox"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[October 2026 Updates]]></title>
         <id>https://metron-project.github.io/blog/october-2026-update</id>
@@ -1653,127 +1710,5 @@ or start a <a href="https://github.com/Metron-Project/metroninfo/discussions" ta
         <category label="metron" term="metron"/>
         <category label="opencollective" term="opencollective"/>
         <category label="api" term="api"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[User Collections]]></title>
-        <id>https://metron-project.github.io/blog/user-collections</id>
-        <link href="https://metron-project.github.io/blog/user-collections"/>
-        <updated>2025-12-14T15:26:00.000Z</updated>
-        <summary type="html"><![CDATA[I've spent the last week or so, implementing User Collections, a feature for Metron that lets you catalog, organize, and track your personal comic book collection.]]></summary>
-        <content type="html"><![CDATA[<p>I've spent the last week or so, implementing <strong>User Collections</strong>, a feature for Metron that lets you catalog, organize, and track your personal comic book collection.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-is-user-collections">What is User Collections?<a href="https://metron-project.github.io/blog/user-collections#what-is-user-collections" class="hash-link" aria-label="Direct link to What is User Collections?" title="Direct link to What is User Collections?" translate="no">​</a></h2>
-<p>User Collections is a comic book collection management system.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="key-features">Key Features<a href="https://metron-project.github.io/blog/user-collections#key-features" class="hash-link" aria-label="Direct link to Key Features" title="Direct link to Key Features" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="-complete-cataloging">📚 Complete Cataloging<a href="https://metron-project.github.io/blog/user-collections#-complete-cataloging" class="hash-link" aria-label="Direct link to 📚 Complete Cataloging" title="Direct link to 📚 Complete Cataloging" translate="no">​</a></h3>
-<p>Track every aspect of your collection:</p>
-<ul>
-<li class=""><strong>Quantity tracking</strong> for duplicate copies</li>
-<li class=""><strong>Format support</strong> (Print, Digital, or Both)</li>
-<li class=""><strong>Professional grading</strong> (CGC, CBCS, PGX) or self-assessed grades</li>
-<li class=""><strong>Purchase details</strong> including date, price, and store</li>
-<li class=""><strong>Storage locations</strong> to help you find your comics</li>
-<li class=""><strong>Personal notes</strong> for each item</li>
-</ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="-bulk-operations">⚡ Bulk Operations<a href="https://metron-project.github.io/blog/user-collections#-bulk-operations" class="hash-link" aria-label="Direct link to ⚡ Bulk Operations" title="Direct link to ⚡ Bulk Operations" translate="no">​</a></h3>
-<p>Adding your entire collection is fast and efficient:</p>
-<ul>
-<li class=""><strong>Add entire series runs</strong> in seconds with the "Add from Series" feature</li>
-<li class=""><strong>Specify issue ranges</strong> to add specific portions of a series</li>
-<li class=""><strong>Automatic duplicate detection</strong> prevents adding the same issue twice</li>
-<li class=""><strong>Smart defaults</strong> for format and reading status when adding multiple issues</li>
-</ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="-statistics--analytics">📊 Statistics &amp; Analytics<a href="https://metron-project.github.io/blog/user-collections#-statistics--analytics" class="hash-link" aria-label="Direct link to 📊 Statistics &amp; Analytics" title="Direct link to 📊 Statistics &amp; Analytics" translate="no">​</a></h3>
-<p>Get insights into your collection:</p>
-<ul>
-<li class=""><strong>Total items and value</strong> tracking</li>
-<li class=""><strong>Reading progress</strong> (read vs. unread counts)</li>
-<li class=""><strong>Format breakdown</strong> with visual charts</li>
-<li class=""><strong>Publisher distribution</strong> to see where your collection focuses</li>
-<li class=""><strong>Top 10 series</strong> by item count</li>
-<li class=""><strong>Series type analysis</strong> (ongoing, mini-series, etc.)</li>
-</ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="-smart-gap-detection">🔍 Smart Gap Detection<a href="https://metron-project.github.io/blog/user-collections#-smart-gap-detection" class="hash-link" aria-label="Direct link to 🔍 Smart Gap Detection" title="Direct link to 🔍 Smart Gap Detection" translate="no">​</a></h3>
-<p>Helps you complete your series runs:</p>
-<ul>
-<li class=""><strong>Missing Issues list</strong> shows series where you own some but not all issues</li>
-<li class=""><strong>Color-coded progress bars</strong> (red/yellow/green) indicate completion percentage</li>
-<li class=""><strong>Detailed missing issue views</strong> list exactly which issues you need</li>
-<li class=""><strong>Completion statistics</strong> help you prioritize which series to finish</li>
-</ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="-reading-tracker--ratings">⭐ Reading Tracker &amp; Ratings<a href="https://metron-project.github.io/blog/user-collections#-reading-tracker--ratings" class="hash-link" aria-label="Direct link to ⭐ Reading Tracker &amp; Ratings" title="Direct link to ⭐ Reading Tracker &amp; Ratings" translate="no">​</a></h3>
-<p>Track your reading journey:</p>
-<ul>
-<li class=""><strong>Mark issues as read</strong> with date tracking</li>
-<li class=""><strong>5-star rating system</strong> for personal recommendations</li>
-<li class=""><strong>Quick rating</strong> via HTMX (no page reload required)</li>
-<li class=""><strong>Filter by reading status</strong> to find unread comics</li>
-</ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="-privacy-first">🔐 Privacy First<a href="https://metron-project.github.io/blog/user-collections#-privacy-first" class="hash-link" aria-label="Direct link to 🔐 Privacy First" title="Direct link to 🔐 Privacy First" translate="no">​</a></h3>
-<p>Your collection is completely private:</p>
-<ul>
-<li class=""><strong>Login required</strong> for all collection features</li>
-<li class=""><strong>No public sharing</strong> (unlike reading lists)</li>
-<li class=""><strong>Owner-only access</strong> ensures only you can view/edit your items</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-it-works">How It Works<a href="https://metron-project.github.io/blog/user-collections#how-it-works" class="hash-link" aria-label="Direct link to How It Works" title="Direct link to How It Works" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="adding-individual-issues">Adding Individual Issues<a href="https://metron-project.github.io/blog/user-collections#adding-individual-issues" class="hash-link" aria-label="Direct link to Adding Individual Issues" title="Direct link to Adding Individual Issues" translate="no">​</a></h3>
-<p>Navigate to <code>/collection/add/</code> and search for any issue using the autocomplete feature. Fill in optional details like grade, purchase price, storage location, and click "Add to Collection."</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="bulk-adding-from-series">Bulk Adding from Series<a href="https://metron-project.github.io/blog/user-collections#bulk-adding-from-series" class="hash-link" aria-label="Direct link to Bulk Adding from Series" title="Direct link to Bulk Adding from Series" translate="no">​</a></h3>
-<p>Visit <code>/collection/add-from-series/</code> to quickly add entire series runs:</p>
-<ol>
-<li class="">Select a series</li>
-<li class="">Choose to add all issues or specify a range (e.g., #1-50)</li>
-<li class="">Set default format and reading status</li>
-<li class="">Click "Add Issues"</li>
-</ol>
-<p>The system automatically skips issues already in your collection, making it perfect for cataloging longboxes or digital libraries.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="finding-missing-issues">Finding Missing Issues<a href="https://metron-project.github.io/blog/user-collections#finding-missing-issues" class="hash-link" aria-label="Direct link to Finding Missing Issues" title="Direct link to Finding Missing Issues" translate="no">​</a></h3>
-<p>The Missing Issues feature (<code>/collection/missing/</code>) identifies gaps in your series runs:</p>
-<ul>
-<li class="">See completion percentages for each series</li>
-<li class="">Click "View Missing" to see specific issue numbers</li>
-<li class="">Use these lists when shopping for back issues</li>
-<li class="">Track your progress toward completing series</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="powerful-filtering">Powerful Filtering<a href="https://metron-project.github.io/blog/user-collections#powerful-filtering" class="hash-link" aria-label="Direct link to Powerful Filtering" title="Direct link to Powerful Filtering" translate="no">​</a></h2>
-<p>Find exactly what you're looking for with extensive filtering options:</p>
-<ul>
-<li class=""><strong>Series name, publisher, or imprint</strong></li>
-<li class=""><strong>Grade and grading company</strong></li>
-<li class=""><strong>Format (print/digital/both)</strong></li>
-<li class=""><strong>Reading status and ratings</strong></li>
-<li class=""><strong>Storage location or purchase store</strong></li>
-<li class=""><strong>Combine multiple filters</strong> for precise searches</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="technical-highlights">Technical Highlights<a href="https://metron-project.github.io/blog/user-collections#technical-highlights" class="hash-link" aria-label="Direct link to Technical Highlights" title="Direct link to Technical Highlights" translate="no">​</a></h2>
-<p>Built on Django with:</p>
-<ul>
-<li class=""><strong>CGC grading scale</strong> with 27 grade levels (0.5 to 10.0)</li>
-<li class=""><strong>Money field support</strong> for accurate purchase price tracking</li>
-<li class=""><strong>HTMX integration</strong> for seamless rating updates</li>
-<li class=""><strong>Chartkick visualizations</strong> for statistics</li>
-<li class=""><strong>Optimized queries</strong> with proper indexes for performance</li>
-<li class=""><strong>Unique constraints</strong> prevent duplicate entries</li>
-<li class=""><strong>RESTful API</strong> available at <code>/api/collection/</code></li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="use-cases">Use Cases<a href="https://metron-project.github.io/blog/user-collections#use-cases" class="hash-link" aria-label="Direct link to Use Cases" title="Direct link to Use Cases" translate="no">​</a></h2>
-<p><strong>For Completionists</strong>: Use Missing Issues to systematically fill gaps in your series runs. Color-coded progress bars show which series you're close to completing.</p>
-<p><strong>For Investors</strong>: Track purchase prices and grades for valuable books. Monitor total collection value and maintain detailed records for insurance.</p>
-<p><strong>For Readers</strong>: Mark issues as read, rate them, and track your progress. Filter to find unread comics in your collection.</p>
-<p><strong>For Organizers</strong>: Use storage locations to keep track of where comics are physically stored. Perfect for managing multiple longboxes or storage units.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="mokkari">Mokkari<a href="https://metron-project.github.io/blog/user-collections#mokkari" class="hash-link" aria-label="Direct link to Mokkari" title="Direct link to Mokkari" translate="no">​</a></h2>
-<p>A new release of <a href="https://github.com/Metron-Project/mokkari" target="_blank" rel="noopener noreferrer" class="">Mokkari</a> will be made this week with support for the user collections API endpoints.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="possible-future-enhancements">Possible Future Enhancements<a href="https://metron-project.github.io/blog/user-collections#possible-future-enhancements" class="hash-link" aria-label="Direct link to Possible Future Enhancements" title="Direct link to Possible Future Enhancements" translate="no">​</a></h2>
-<p><strong>More Import Options</strong>: When I get some time, I'll look at adding support for importing existing collections. If you track your collection elsewhere I'd be interest what export options you have, so please contact me.</p>
-<p><strong>Wish List</strong>: A logical addition would be to have the option for make a wish list of issues to purchase.</p>
-<p><strong>Pull List</strong>: Another closely related feature that could be useful.</p>
-<p><strong>Comic Value</strong>: It would be interesting to be able to provided estimated market values for issues.</p>]]></content>
-        <author>
-            <name>Brian Pepple</name>
-            <uri>https://github.com/bpepple</uri>
-        </author>
-        <category label="comic" term="comic"/>
-        <category label="metron" term="metron"/>
-        <category label="collections" term="collections"/>
     </entry>
 </feed>
