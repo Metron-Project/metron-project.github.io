@@ -5,7 +5,7 @@ authors: [bpepple]
 tags: [api, features, security, bugfix, opencollective]
 date: 2026-12-01
 ---
-November started with a new autocomplete widget across the site, built on a new library called Izaya, along with better search results for series, creators, and accented names. Image uploads got a new drag-and-drop widget too, built on another new library called Heggra. Issue UPC and SKU searches now find variant covers too, and a new API filter finds issues from a photo or scan of their cover, which Metron-Tagger now uses to identify comics. Behind the scenes, Metron moved to PostgreSQL 18 and Python 3.15 and got several server hardening fixes. Mokkari 5.2.0, Metron-Tagger 5.4.0, and Darkseid 10.0.0 were also released. Here's the full rundown.
+November started with a new autocomplete widget across the site, built on a new library called Izaya, along with better search results for series, creators, and accented names. Image uploads got a new drag-and-drop widget too, built on another new library called Heggra. Issue UPC and SKU searches now find variant covers too, and a new API filter finds issues from a photo or scan of their cover, which Metron-Tagger now uses to identify comics. A new Database Maintenance page lists series and issues whose data may have gone out of date. Behind the scenes, Metron moved to PostgreSQL 18 and Python 3.15 and got several server hardening fixes. Mokkari 5.2.0, Metron-Tagger 5.4.0, and Darkseid 10.0.0 were also released. Here's the full rundown.
 
 <!-- truncate -->
 
@@ -28,6 +28,32 @@ We've had a lot of requests lately from developers who want write access to the 
 Metron is a community project run by a small group of volunteers, and we don't have the time to review software we didn't write ourselves. We'd have no visibility into an application's sources, how it cleans and verifies its data, or how it avoids duplicates. Even with a manual review step, an integration that creates series and issues in bulk carries a real risk of flooding the database with bad or duplicate data, and cleaning that up is far more work than adding the data carefully in the first place.
 
 This policy applies to everyone, so please don't read it as a judgment on your project or your credentials. We know it makes data entry slower, and we really do appreciate the work everyone puts into adding and improving Metron's data. Read access to the API isn't affected.
+
+## Database Maintenance Page
+
+Some data in Metron goes out of date after it's added. A limited series stays marked Ongoing after its last issue ships, or a solicited issue gets cancelled and never comes out. The new [Database Maintenance](https://metron.cloud/maintenance/) page lists records that may need another look. Once you're logged in, you'll find it under **More** in the navbar, next to Statistics.
+
+There are three lists to start with:
+
+- **Limited Series Possibly Completed** - Limited Series still marked Ongoing whose latest issue came out more than 120 days ago, with no future issues scheduled.
+- **Ongoing Series With No Recent Issues** - Single Issue series still marked Ongoing whose latest issue came out more than a year ago, with no future issues scheduled.
+- **Issues Possibly Never Released** - Issues from the last two years whose in store date passed more than 60 days ago but that still have no credits. These may have been solicited and then delayed or cancelled. Digital Chapters are left out, since their credits are rarely entered.
+
+<img
+  src={require('./maintenance-summary.png').default}
+  alt="Screenshot of the Database Maintenance page"
+  style={{maxWidth: '100%', height: 'auto'}}
+/>
+
+Each list shows the matching series or issues with an edit link and a suggested fix. For example, a finished limited series should be changed to Completed, while one with more issues coming should have them added or be set to Hiatus. An item drops off its list once its data has been corrected.
+
+<img
+  src={require('./maintenance-detail.png').default}
+  alt="Screenshot of the Limited Series Possibly Completed list"
+  style={{maxWidth: '100%', height: 'auto'}}
+/>
+
+These lists are only suggestions, and nothing on the page changes data by itself. Please check each item before editing it. An issue with no credits may simply not have had them added yet. If you have a few minutes, picking off some items is a great way to help keep the database accurate.
 
 ## New Autocomplete Widget
 
