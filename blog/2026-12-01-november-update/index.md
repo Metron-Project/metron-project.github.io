@@ -5,7 +5,7 @@ authors: [bpepple]
 tags: [api, features, security, bugfix, opencollective]
 date: 2026-12-01
 ---
-November started with a new autocomplete widget across the site, built on a new library called Izaya, along with better search results for series, creators, and accented names. Image uploads got a new drag-and-drop widget too, built on another new library called Heggra. Issue UPC and SKU searches now find variant covers too, and a new API filter finds issues from a photo or scan of their cover, which Metron-Tagger now uses to identify comics. A new Database Maintenance page lists series and issues whose data may have gone out of date. Behind the scenes, Metron moved to PostgreSQL 18 and Python 3.15 and got several server hardening fixes. Mokkari 5.2.0, Metron-Tagger 5.4.0, and Darkseid 10.0.0 were also released. Here's the full rundown.
+November started with a new autocomplete widget across the site, built on a new library called Izaya, along with better search results for series, creators, and accented names. Image uploads got a new drag-and-drop widget too, built on another new library called Heggra. Issue UPC and SKU searches now find variant covers too, and a new API filter finds issues from a photo or scan of their cover, which Metron-Tagger now uses to identify comics. A new Database Maintenance page lists series and issues whose data may have gone out of date. Behind the scenes, Metron moved to PostgreSQL 18 and Python 3.15 and got several server hardening fixes. Mokkari 5.2.0, Metron-Tagger 5.4.0, and Darkseid 10.0.0 were also released. We're also looking for feedback on two proposals: a review system for contributions to the database, and a new version of the API. Here's the full rundown.
 
 <!-- truncate -->
 
@@ -20,6 +20,54 @@ During November the [Metron Project](https://metron.cloud/) added the following 
 - Creators: **TODO**
 - Characters: **TODO**
 - Reading Lists: **TODO**
+
+## Feedback Wanted
+
+Two proposals are open for discussion on GitHub. Both will change how people use Metron, so please weigh in before the details are settled.
+
+### A Review System for Contributions
+
+Any activated account can add or edit data on Metron, and changes go live right away. As more people contribute each month, it's getting hard to keep an eye on every edit. When a contribution doesn't follow the editing guidelines, the only way to tell the contributor is by email, which is slow and doesn't scale.
+
+[Discussion #690](https://github.com/Metron-Project/metron/discussions/690) proposes a review system with two goals: protect data quality, and help contributors learn the guidelines through feedback on Metron itself. **I'm planning to build this over the winter break**, so now is the best time to share your thoughts.
+
+The discussion lays out three options, and **we haven't decided which one to go with yet**:
+
+- **Pre-moderation** - Edits are held as pending and only go live once a reviewer approves them. Bad data never reaches the site, but contributors have to wait, and it needs enough reviewers to keep up.
+- **Post-moderation** - Edits go live immediately, as they do now, and also show up in a review queue where reviewers can approve them, revert them, or leave feedback. Contributors aren't held up, but bad data is visible until someone reviews it.
+- **Trust levels** - New contributors' edits go through review, using either of the approaches above. After enough approved edits, a contributor becomes trusted and their changes no longer need review.
+
+Whichever option we choose, reviewers would be able to leave comments that link to the relevant section of the editing guidelines, and contributors would get an in-app notification and be able to see the review status of their edits. Credits, variants, and some related records aren't in the edit history yet, so those would be added too, letting reviewers see every change.
+
+Publisher and series edits are a particular concern. A single change to one of them can update every issue under it and force API clients to re-download all of those issues, which has already happened a couple of times. Letting those edits go live before anyone reviews them may not make sense, even if other edits do.
+
+Early feedback has been against blanket pre-moderation, which makes contributing a chore on some other sites, while others would like new accounts to be pre-moderated to keep out bad actors. People have also suggested reviewing a contributor's edits by session instead of one change at a time, and making review comments public so others can learn from them. Some questions are still open:
+
+- Pre-moderation, post-moderation, or a mix? Should some kinds of edits, like publisher and series changes, never go live without review?
+- What should earn trusted status, and how could it be lost?
+- Who should be able to review?
+- Should feedback be in-app only, or also available as an email digest?
+- What has worked well or badly for you on other community databases like MusicBrainz, Discogs, OpenStreetMap, or the GCD?
+
+### Collections and API v2
+
+[Discussion #679](https://github.com/Metron-Project/metron/discussions/679) proposes replacing the Trade Paperback, Hardcover, and Omnibus series types with a single **Collection** type, plus a new `binding` field on series. Since this changes what the API returns, it would come with a new `/api/v2/`, while the current API keeps returning exactly what it does today until a sunset date.
+
+Here's what has been agreed so far:
+
+- Collection series must have a binding, starting with **Hardcover** and **Softcover**. More values can be added later.
+- Omnibus goes away as a series type. Existing omnibuses become Collections with whichever binding fits.
+- Graphic Novel stays its own series type, but it can also have a binding.
+- No series or issue IDs change.
+- v2 will also drop the nested list endpoints like `/api/series/<id>/issues`, since the list endpoint filters already do the same job, and will replace `display_name` in the series list with separate `name` and `volume` fields.
+- v1 will be retired about 6 months after v2 launches.
+
+Still open:
+
+- When v1 is retired, should the unversioned `/api/` path point to v2, or should every request have to name a version?
+- Should v1 keep accepting writes that use the old series types?
+- Is 6 months long enough? **If your business or shop uses the API, please let us know how much time you'd need to move to v2.**
+- Is there any other breaking change you'd like bundled into v2?
 
 ## API Write Access for Applications
 
