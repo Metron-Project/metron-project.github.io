@@ -5,7 +5,7 @@ authors: [bpepple]
 tags: [api, features, security, bugfix, opencollective]
 date: 2026-12-01
 ---
-November started with a new autocomplete widget across the site, built on a new library called Izaya, along with better search results for series, creators, and accented names. Image uploads got a new drag-and-drop widget too, built on another new library called Heggra. Issue UPC and SKU searches now find variant covers too, and a new API filter finds issues from a photo or scan of their cover, which Metron-Tagger now uses to identify comics. A new Database Maintenance page lists series and issues whose data may have gone out of date. Behind the scenes, Metron moved to PostgreSQL 18 and Python 3.15 and got several server hardening fixes. Mokkari 5.2.0, Metron-Tagger 5.4.0, and Darkseid 10.0.0 were also released. We're also looking for feedback on two proposals: a review system for contributions to the database, and a new version of the API. Here's the full rundown.
+November started with a new autocomplete widget across the site, built on a new library called Izaya, along with better search results for series, creators, and accented names. Image uploads got a new drag-and-drop widget too, built on another new library called Heggra. Issue UPC and SKU searches now find variant covers too, and a new API filter finds issues from a photo or scan of their cover, which Metron-Tagger now uses to identify comics. A new Database Maintenance page lists series and issues whose data may have gone out of date, and issue and series lists now show average ratings. Behind the scenes, Metron moved to PostgreSQL 18 and Python 3.15 and got several server hardening fixes. Mokkari 5.2.0, Metron-Tagger 5.4.0, and Darkseid 10.0.0 were also released. We're also looking for feedback on two proposals: a review system for contributions to the database, and a new version of the API. Here's the full rundown.
 
 <!-- truncate -->
 
@@ -93,7 +93,7 @@ There are three lists to start with:
   style={{maxWidth: '100%', height: 'auto'}}
 />
 
-Each list shows the matching series or issues with an edit link and a suggested fix. For example, a finished limited series should be changed to Completed, while one with more issues coming should have them added or be set to Hiatus. An item drops off its list once its data has been corrected.
+Each list shows the matching series or issues with an edit link and a suggested fix. For example, a finished limited series should be changed to Completed, while one with more issues coming should have them added or be set to Hiatus. Issue lists also show each issue's publisher, and dates show how long ago they were. An item drops off its list once its data has been corrected.
 
 <img
   src={require('./maintenance-detail.png').default}
@@ -139,6 +139,10 @@ Every image field on the site, from issue covers and creator photos to reading l
 
 Uploaded images are held privately until the form is saved, and ones from forms that are never saved are deleted after a day.
 
+## Ratings on Issue and Series Lists
+
+Until now, ratings only showed up on an issue's or series' own page. Issue and series cards now show the average star rating and how many people have rated it, or "No ratings yet". This covers the issue lists for series, arcs, characters, creators, teams, publishers, imprints, and universes, as well as the main issue and series lists, so you can see how something is rated while browsing.
+
 ## UPC and SKU Searches Include Variants
 
 Searching issues by an exact UPC or SKU only checked the main cover, so a barcode scanned from a variant cover found nothing. Exact UPC and SKU searches on the site and in the API now also match variant covers and return the parent issue, without listing it twice. UPC prefix searches still check only the main cover.
@@ -163,12 +167,17 @@ A big thank you to [Eric Kolb](https://github.com/erickolb), who drove this feat
 
 ## Behind the Scenes
 
-- **PostgreSQL 18** - The database was upgraded from PostgreSQL 16 to 18. [DEPLOYMENT.md](https://github.com/Metron-Project/metron/blob/master/DEPLOYMENT.md) now documents both minor and major PostgreSQL upgrades.
+- **PostgreSQL 18** - The database was upgraded from PostgreSQL 16 to 18. [DEPLOYMENT.md](https://github.com/Metron-Project/metron/blob/master/DEPLOYMENT.md) now documents both minor and major PostgreSQL upgrades. CI and the local setup in [DEVELOPMENT.md](https://github.com/Metron-Project/metron/blob/master/DEVELOPMENT.md) now use PostgreSQL 18 as well. If you have a local PostgreSQL 16 container, dump your data and restore it into 18, since the new setup won't reuse the old volume.
 - **Python 3.15** - Metron now runs on Python 3.15.
+- **Fresher CSS and JavaScript** - Static files are now served under names that include a hash of their contents, so when a stylesheet or script changes, your browser picks up the new version right away instead of using an old cached copy.
 - **Firewall ban fix** - Each IP address banned by fail2ban was added to the firewall as its own entry, and those entries piled up across restarts. With about 140 of them, the firewall used a full CPU core and several GB of memory at startup, and after a reboot the site was unreachable until they were removed by hand. Bans now go into a single IP set, which the firewall handles without trouble.
 - **HTTP/2 briefly disabled** - HTTP/2 was turned off to mitigate two nginx vulnerabilities (CVE-2026-123007 and CVE-2026-123633) until a fixed nginx image was available. It's been turned back on now that the site runs nginx 1.31.9.
 - **Release week fix** - 2026 has 53 ISO weeks, and the "Next Week" page would have pointed at the wrong week at the end of the year. Release weeks are now worked out from dates instead of week numbers. This came out of a larger cleanup of the codebase that split up some very large modules and removed a lot of duplicated code. The API itself is unchanged.
 - **Missing cover fallback** - On pull list pages, an issue whose cover image can't be read now shows the image-not-found placeholder instead of an empty space.
+
+## MetronInfo v1.3 Draft
+
+With v1.2 finalized, work has started on [MetronInfo](https://github.com/Metron-Project/metroninfo) v1.3. The [draft schema](https://github.com/Metron-Project/metroninfo/tree/master/drafts/v1.3) starts as a copy of v1.2, and so far the only change is adding VerseDB as an `informationSource`. If there's something you'd like to see in the next version of the schema, now's a good time to open an issue.
 
 ## Tooling Releases
 
