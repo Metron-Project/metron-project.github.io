@@ -5,7 +5,7 @@ authors: [bpepple]
 tags: [api, features, security, bugfix, opencollective]
 date: 2026-12-01
 ---
-November started with a new autocomplete widget across the site, built on a new library called Izaya, along with better search results for series, creators, and accented names. Image uploads got a new drag-and-drop widget too, built on another new library called Heggra. Issue UPC and SKU searches now find variant covers too, and a new API filter finds issues from a photo or scan of their cover, which Metron-Tagger now uses to identify comics. A new Database Maintenance page lists series and issues whose data may have gone out of date, and issue and series lists now show average ratings. Behind the scenes, Metron moved to PostgreSQL 18 and Python 3.15 and got several server hardening fixes. Mokkari 5.2.0, Metron-Tagger 5.4.0, and Darkseid 10.0.0 were also released. We're also looking for feedback on two proposals: a review system for contributions to the database, and a new version of the API. Here's the full rundown.
+November brought improvements to searching and editing on the site, new API features, server upgrades, and new releases of Mokkari, Metron-Tagger, and Darkseid. We're also looking for feedback on two proposals for Metron's future. Here's the full rundown.
 
 <!-- truncate -->
 
