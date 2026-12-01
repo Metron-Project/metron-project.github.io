@@ -11,15 +11,13 @@ November started with a new autocomplete widget across the site, built on a new 
 
 ## Monthly Statistics
 
-<!-- TODO: fill in from production at end of month -->
-
 During November the [Metron Project](https://metron.cloud/) added the following to its database:
 
-- Users: **TODO**
-- Issues: **TODO**
-- Creators: **TODO**
-- Characters: **TODO**
-- Reading Lists: **TODO**
+- Users: **683**
+- Issues: **2,077**
+- Creators: **379**
+- Characters: **857**
+- Reading Lists: **18**
 
 ## Feedback Wanted
 
