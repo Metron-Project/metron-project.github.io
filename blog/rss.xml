@@ -4,10 +4,206 @@
         <title>The Metron Project Blog</title>
         <link>https://metron-project.github.io/blog</link>
         <description>The Metron Project Blog</description>
-        <lastBuildDate>Sat, 28 Nov 2026 12:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
+        <item>
+            <title><![CDATA[November 2026 Updates]]></title>
+            <link>https://metron-project.github.io/blog/november-2026-update</link>
+            <guid>https://metron-project.github.io/blog/november-2026-update</guid>
+            <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[November brought improvements to searching and editing on the site, new API features, server upgrades, and new releases of Mokkari, Metron-Tagger, and Darkseid. We're also looking for feedback on two proposals for Metron's future. Here's the full rundown.]]></description>
+            <content:encoded><![CDATA[<p>November brought improvements to searching and editing on the site, new API features, server upgrades, and new releases of Mokkari, Metron-Tagger, and Darkseid. We're also looking for feedback on two proposals for Metron's future. Here's the full rundown.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="monthly-statistics">Monthly Statistics<a href="https://metron-project.github.io/blog/november-2026-update#monthly-statistics" class="hash-link" aria-label="Direct link to Monthly Statistics" title="Direct link to Monthly Statistics" translate="no">​</a></h2>
+<p>During November the <a href="https://metron.cloud/" target="_blank" rel="noopener noreferrer" class="">Metron Project</a> added the following to its database:</p>
+<ul>
+<li class="">Users: <strong>683</strong></li>
+<li class="">Issues: <strong>2,077</strong></li>
+<li class="">Creators: <strong>379</strong></li>
+<li class="">Characters: <strong>857</strong></li>
+<li class="">Reading Lists: <strong>18</strong></li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="feedback-wanted">Feedback Wanted<a href="https://metron-project.github.io/blog/november-2026-update#feedback-wanted" class="hash-link" aria-label="Direct link to Feedback Wanted" title="Direct link to Feedback Wanted" translate="no">​</a></h2>
+<p>Two proposals are open for discussion on GitHub. Both will change how people use Metron, so please weigh in before the details are settled.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="a-review-system-for-contributions">A Review System for Contributions<a href="https://metron-project.github.io/blog/november-2026-update#a-review-system-for-contributions" class="hash-link" aria-label="Direct link to A Review System for Contributions" title="Direct link to A Review System for Contributions" translate="no">​</a></h3>
+<p>Any activated account can add or edit data on Metron, and changes go live right away. As more people contribute each month, it's getting hard to keep an eye on every edit. When a contribution doesn't follow the editing guidelines, the only way to tell the contributor is by email, which is slow and doesn't scale.</p>
+<p><a href="https://github.com/Metron-Project/metron/discussions/690" target="_blank" rel="noopener noreferrer" class="">Discussion #690</a> proposes a review system with two goals: protect data quality, and help contributors learn the guidelines through feedback on Metron itself. <strong>I'm planning to build this over the winter break</strong>, so now is the best time to share your thoughts.</p>
+<p>The discussion lays out three options, and <strong>we haven't decided which one to go with yet</strong>:</p>
+<ul>
+<li class=""><strong>Pre-moderation</strong> - Edits are held as pending and only go live once a reviewer approves them. Bad data never reaches the site, but contributors have to wait, and it needs enough reviewers to keep up.</li>
+<li class=""><strong>Post-moderation</strong> - Edits go live immediately, as they do now, and also show up in a review queue where reviewers can approve them, revert them, or leave feedback. Contributors aren't held up, but bad data is visible until someone reviews it.</li>
+<li class=""><strong>Trust levels</strong> - New contributors' edits go through review, using either of the approaches above. After enough approved edits, a contributor becomes trusted and their changes no longer need review.</li>
+</ul>
+<p>Whichever option we choose, reviewers would be able to leave comments that link to the relevant section of the editing guidelines, and contributors would get an in-app notification and be able to see the review status of their edits. Credits, variants, and some related records aren't in the edit history yet, so those would be added too, letting reviewers see every change.</p>
+<p>Publisher and series edits are a particular concern. A single change to one of them can update every issue under it and force API clients to re-download all of those issues, which has already happened a couple of times. Letting those edits go live before anyone reviews them may not make sense, even if other edits do.</p>
+<p>Early feedback has been against blanket pre-moderation, which makes contributing a chore on some other sites, while others would like new accounts to be pre-moderated to keep out bad actors. People have also suggested reviewing a contributor's edits by session instead of one change at a time, and making review comments public so others can learn from them. Some questions are still open:</p>
+<ul>
+<li class="">Pre-moderation, post-moderation, or a mix? Should some kinds of edits, like publisher and series changes, never go live without review?</li>
+<li class="">What should earn trusted status, and how could it be lost?</li>
+<li class="">Who should be able to review?</li>
+<li class="">Should feedback be in-app only, or also available as an email digest?</li>
+<li class="">What has worked well or badly for you on other community databases like MusicBrainz, Discogs, OpenStreetMap, or the GCD?</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="collections-and-api-v2">Collections and API v2<a href="https://metron-project.github.io/blog/november-2026-update#collections-and-api-v2" class="hash-link" aria-label="Direct link to Collections and API v2" title="Direct link to Collections and API v2" translate="no">​</a></h3>
+<p><a href="https://github.com/Metron-Project/metron/discussions/679" target="_blank" rel="noopener noreferrer" class="">Discussion #679</a> proposes replacing the Trade Paperback, Hardcover, and Omnibus series types with a single <strong>Collection</strong> type, plus a new <code>binding</code> field on series. Since this changes what the API returns, it would come with a new <code>/api/v2/</code>, while the current API keeps returning exactly what it does today until a sunset date.</p>
+<p>Here's what has been agreed so far:</p>
+<ul>
+<li class="">Collection series must have a binding, starting with <strong>Hardcover</strong> and <strong>Softcover</strong>. More values can be added later.</li>
+<li class="">Omnibus goes away as a series type. Existing omnibuses become Collections with whichever binding fits.</li>
+<li class="">Graphic Novel stays its own series type, but it can also have a binding.</li>
+<li class="">No series or issue IDs change.</li>
+<li class="">v2 will also drop the nested list endpoints like <code>/api/series/&lt;id&gt;/issues</code>, since the list endpoint filters already do the same job, and will replace <code>display_name</code> in the series list with separate <code>name</code> and <code>volume</code> fields.</li>
+<li class="">v1 will be retired about 6 months after v2 launches.</li>
+</ul>
+<p>Still open:</p>
+<ul>
+<li class="">When v1 is retired, should the unversioned <code>/api/</code> path point to v2, or should every request have to name a version?</li>
+<li class="">Should v1 keep accepting writes that use the old series types?</li>
+<li class="">Is 6 months long enough? <strong>If your business or shop uses the API, please let us know how much time you'd need to move to v2.</strong></li>
+<li class="">Is there any other breaking change you'd like bundled into v2?</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="api-write-access-for-applications">API Write Access for Applications<a href="https://metron-project.github.io/blog/november-2026-update#api-write-access-for-applications" class="hash-link" aria-label="Direct link to API Write Access for Applications" title="Direct link to API Write Access for Applications" translate="no">​</a></h2>
+<p>We've had a lot of requests lately from developers who want write access to the API (POST and PATCH requests) for software they've written. Unfortunately, the answer is no, and that's unlikely to change.</p>
+<p>Metron is a community project run by a small group of volunteers, and we don't have the time to review software we didn't write ourselves. We'd have no visibility into an application's sources, how it cleans and verifies its data, or how it avoids duplicates. Even with a manual review step, an integration that creates series and issues in bulk carries a real risk of flooding the database with bad or duplicate data, and cleaning that up is far more work than adding the data carefully in the first place.</p>
+<p>This policy applies to everyone, so please don't read it as a judgment on your project or your credentials. We know it makes data entry slower, and we really do appreciate the work everyone puts into adding and improving Metron's data. Read access to the API isn't affected.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="database-maintenance-page">Database Maintenance Page<a href="https://metron-project.github.io/blog/november-2026-update#database-maintenance-page" class="hash-link" aria-label="Direct link to Database Maintenance Page" title="Direct link to Database Maintenance Page" translate="no">​</a></h2>
+<p>Some data in Metron goes out of date after it's added. A limited series stays marked Ongoing after its last issue ships, or a solicited issue gets cancelled and never comes out. The new <a href="https://metron.cloud/maintenance/" target="_blank" rel="noopener noreferrer" class="">Database Maintenance</a> page lists records that may need another look. Once you're logged in, you'll find it under <strong>More</strong> in the navbar, next to Statistics.</p>
+<p>There are three lists to start with:</p>
+<ul>
+<li class=""><strong>Limited Series Possibly Completed</strong> - Limited Series still marked Ongoing whose latest issue came out more than 120 days ago, with no future issues scheduled.</li>
+<li class=""><strong>Ongoing Series With No Recent Issues</strong> - Single Issue series still marked Ongoing whose latest issue came out more than a year ago, with no future issues scheduled.</li>
+<li class=""><strong>Issues Possibly Never Released</strong> - Issues from the last two years whose in store date passed more than 60 days ago but that still have no credits. These may have been solicited and then delayed or cancelled. Digital Chapters are left out, since their credits are rarely entered.</li>
+</ul>
+<img src="https://metron-project.github.io/assets/images/maintenance-summary-b4ac1ab5d8ffa52a9beaa2ae9a6d40de.png" alt="Screenshot of the Database Maintenance page" style="max-width:100%;height:auto">
+<p>Each list shows the matching series or issues with an edit link and a suggested fix. For example, a finished limited series should be changed to Completed, while one with more issues coming should have them added or be set to Hiatus. Issue lists also show each issue's publisher, and dates show how long ago they were. An item drops off its list once its data has been corrected.</p>
+<img src="https://metron-project.github.io/assets/images/maintenance-detail-d600a3bc67a5d0b78460f14296d12b6e.png" alt="Screenshot of the Limited Series Possibly Completed list" style="max-width:100%;height:auto">
+<p>These lists are only suggestions, and nothing on the page changes data by itself. Please check each item before editing it. An issue with no credits may simply not have had them added yet. If you have a few minutes, picking off some items is a great way to help keep the database accurate.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="new-autocomplete-widget">New Autocomplete Widget<a href="https://metron-project.github.io/blog/november-2026-update#new-autocomplete-widget" class="hash-link" aria-label="Direct link to New Autocomplete Widget" title="Direct link to New Autocomplete Widget" translate="no">​</a></h2>
+<p>Every autocomplete field on the site, from issue credits to pull lists and reading lists, now uses <a href="https://github.com/Metron-Project/izaya" target="_blank" rel="noopener noreferrer" class="">Izaya</a>, a new htmx-powered autocomplete library for Django that replaces django-htmx-autocomplete. Izaya is a separate project, so other Django sites can use it too. It ships no required styles, so it works with any CSS framework.</p>
+<p>For editors, the widget should look and work much like before, with a few improvements:</p>
+<ul>
+<li class=""><strong>Ranked results</strong> - The closest matches by name come first, so a short search no longer loses the best match past the result limit.</li>
+<li class=""><strong>Selected items are chips</strong> - Each selection has its own remove button. On reading lists, this replaces the separate "Clear selection" button.</li>
+<li class=""><strong>Expired sessions</strong> - Searches now require a login. If your session has expired, the results show a message instead of staying empty.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="easier-to-tell-apart-results">Easier-to-Tell-Apart Results<a href="https://metron-project.github.io/blog/november-2026-update#easier-to-tell-apart-results" class="hash-link" aria-label="Direct link to Easier-to-Tell-Apart Results" title="Direct link to Easier-to-Tell-Apart Results" translate="no">​</a></h3>
+<p>Series, universe, and imprint names often repeat across publishers, such as the many "Batman" series or the various Earth 2 universes. Their results now include more detail:</p>
+<ul>
+<li class="">Series: <code>Batman · v3 · DC Comics</code></li>
+<li class="">Universes: <code>Earth 2 · DC Comics</code></li>
+<li class="">Imprints: <code>&lt;imprint&gt; · &lt;publisher&gt;</code></li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="creator-surname-search">Creator Surname Search<a href="https://metron-project.github.io/blog/november-2026-update#creator-surname-search" class="hash-link" aria-label="Direct link to Creator Surname Search" title="Direct link to Creator Surname Search" translate="no">​</a></h3>
+<p>Many editors search for a creator by typing a space and then the surname, like <code> Cameron</code>. The old widget kept that space, so the search skipped first names. Izaya stripped it, so <code> Cameron</code> matched "Cameron Stewart" and even ranked first names above surnames. A leading space now searches only for names and aliases where the text comes after a space, with names that end in it listed first. Searches without a leading space are unchanged.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="accents-ignored">Accents Ignored<a href="https://metron-project.github.io/blog/november-2026-update#accents-ignored" class="hash-link" aria-label="Direct link to Accents Ignored" title="Direct link to Accents Ignored" translate="no">​</a></h3>
+<p>Searches now ignore accents in what you type as well as in the names being searched, so <code>Pena</code> and <code>Peña</code> both find "Ana Peña" in every lookup. Issue searches without a <code>#</code> also ignore accents in series names, so <code>Spíder</code> finds Spider-Man issues.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="new-image-upload-widget">New Image Upload Widget<a href="https://metron-project.github.io/blog/november-2026-update#new-image-upload-widget" class="hash-link" aria-label="Direct link to New Image Upload Widget" title="Direct link to New Image Upload Widget" translate="no">​</a></h2>
+<p>Every image field on the site, from issue covers and creator photos to reading list and profile images, now uses <a href="https://github.com/Metron-Project/heggra" target="_blank" rel="noopener noreferrer" class="">Heggra</a>, a new htmx-powered file upload widget for Django. Like Izaya, it's a separate project that other Django sites can use, and it works with any CSS framework.</p>
+<ul>
+<li class=""><strong>Drag and drop</strong> - Drop an image onto the field, or pick one as before.</li>
+<li class=""><strong>Uploads right away</strong> - The image uploads as soon as you choose it, with a progress bar and a preview, so you can check it's the right image before saving the form.</li>
+<li class=""><strong>5 MB limit</strong> - Images larger than 5 MB are turned away when you choose them, instead of after you submit the form.</li>
+</ul>
+<p>Uploaded images are held privately until the form is saved, and ones from forms that are never saved are deleted after a day.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ratings-on-issue-and-series-lists">Ratings on Issue and Series Lists<a href="https://metron-project.github.io/blog/november-2026-update#ratings-on-issue-and-series-lists" class="hash-link" aria-label="Direct link to Ratings on Issue and Series Lists" title="Direct link to Ratings on Issue and Series Lists" translate="no">​</a></h2>
+<p>Until now, ratings only showed up on an issue's or series' own page. Issue and series cards now show the average star rating and how many people have rated it, or "No ratings yet". This covers the issue lists for series, arcs, characters, creators, teams, publishers, imprints, and universes, as well as the main issue and series lists, so you can see how something is rated while browsing.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="upc-and-sku-searches-include-variants">UPC and SKU Searches Include Variants<a href="https://metron-project.github.io/blog/november-2026-update#upc-and-sku-searches-include-variants" class="hash-link" aria-label="Direct link to UPC and SKU Searches Include Variants" title="Direct link to UPC and SKU Searches Include Variants" translate="no">​</a></h2>
+<p>Searching issues by an exact UPC or SKU only checked the main cover, so a barcode scanned from a variant cover found nothing. Exact UPC and SKU searches on the site and in the API now also match variant covers and return the parent issue, without listing it twice. UPC prefix searches still check only the main cover.</p>
+<p>Thanks to <a href="https://github.com/erickolb" target="_blank" rel="noopener noreferrer" class="">Eric Kolb</a> for this contribution!</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="find-issues-by-cover-image">Find Issues by Cover Image<a href="https://metron-project.github.io/blog/november-2026-update#find-issues-by-cover-image" class="hash-link" aria-label="Direct link to Find Issues by Cover Image" title="Direct link to Find Issues by Cover Image" translate="no">​</a></h2>
+<p>Every issue in Metron has a <code>cover_hash</code>, a perceptual hash of its main cover. Until now you could only search for an exact hash, but two images of the same cover almost never hash exactly the same. A scan, a photo, or a digital edition's cover will usually be a few bits off.</p>
+<p>The issue API has a new <code>cover_hash_near</code> filter that returns issues whose main cover hash is close to the one you send, with the closest matches first:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">GET /api/issue/?cover_hash_near=c585eb18bf1e5423</span><br></div></code></pre></div></div>
+<p><code>cover_hash_max_distance</code> sets how many bits apart a match can be. It defaults to 10 and goes up to 20. In testing with digital comic files, 98.8% of covers were within 8 bits of the correct issue, and at the default of 10 the correct issue was the only result 94.5% of the time. Camera photos are noisier, so if the default finds nothing, try again with a larger distance. <code>cover_hash_near</code> works alongside the other issue filters, so you can narrow results by series, date, and so on.</p>
+<p>To get a compatible hash, use <code>imagehash.phash()</code> from the <a href="https://github.com/JohannesBuchner/imagehash" target="_blank" rel="noopener noreferrer" class="">ImageHash</a> library. Some digital comics use a wraparound spread as the cover, with the back cover on the left and the front on the right. Most of the time Metron stores only the front cover, so hash each half of a landscape cover separately and search with both. The <a href="https://github.com/Metron-Project/metron/blob/master/api/README.md" target="_blank" rel="noopener noreferrer" class="">API documentation</a> has an example of this, along with the rest of the details.</p>
+<p>A big thank you to <a href="https://github.com/erickolb" target="_blank" rel="noopener noreferrer" class="">Eric Kolb</a>, who drove this feature forward and provided much of the testing data behind these defaults.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="behind-the-scenes">Behind the Scenes<a href="https://metron-project.github.io/blog/november-2026-update#behind-the-scenes" class="hash-link" aria-label="Direct link to Behind the Scenes" title="Direct link to Behind the Scenes" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>PostgreSQL 18</strong> - The database was upgraded from PostgreSQL 16 to 18. <a href="https://github.com/Metron-Project/metron/blob/master/DEPLOYMENT.md" target="_blank" rel="noopener noreferrer" class="">DEPLOYMENT.md</a> now documents both minor and major PostgreSQL upgrades. CI and the local setup in <a href="https://github.com/Metron-Project/metron/blob/master/DEVELOPMENT.md" target="_blank" rel="noopener noreferrer" class="">DEVELOPMENT.md</a> now use PostgreSQL 18 as well. If you have a local PostgreSQL 16 container, dump your data and restore it into 18, since the new setup won't reuse the old volume.</li>
+<li class=""><strong>Python 3.15</strong> - Metron now runs on Python 3.15.</li>
+<li class=""><strong>Fresher CSS and JavaScript</strong> - Static files are now served under names that include a hash of their contents, so when a stylesheet or script changes, your browser picks up the new version right away instead of using an old cached copy.</li>
+<li class=""><strong>Firewall ban fix</strong> - Each IP address banned by fail2ban was added to the firewall as its own entry, and those entries piled up across restarts. With about 140 of them, the firewall used a full CPU core and several GB of memory at startup, and after a reboot the site was unreachable until they were removed by hand. Bans now go into a single IP set, which the firewall handles without trouble.</li>
+<li class=""><strong>HTTP/2 briefly disabled</strong> - HTTP/2 was turned off to mitigate two nginx vulnerabilities (CVE-2026-123007 and CVE-2026-123633) until a fixed nginx image was available. It's been turned back on now that the site runs nginx 1.31.9.</li>
+<li class=""><strong>Release week fix</strong> - 2026 has 53 ISO weeks, and the "Next Week" page would have pointed at the wrong week at the end of the year. Release weeks are now worked out from dates instead of week numbers. This came out of a larger cleanup of the codebase that split up some very large modules and removed a lot of duplicated code. The API itself is unchanged.</li>
+<li class=""><strong>Missing cover fallback</strong> - On pull list pages, an issue whose cover image can't be read now shows the image-not-found placeholder instead of an empty space.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="metroninfo-v13-draft">MetronInfo v1.3 Draft<a href="https://metron-project.github.io/blog/november-2026-update#metroninfo-v13-draft" class="hash-link" aria-label="Direct link to MetronInfo v1.3 Draft" title="Direct link to MetronInfo v1.3 Draft" translate="no">​</a></h2>
+<p>With v1.2 finalized, work has started on <a href="https://github.com/Metron-Project/metroninfo" target="_blank" rel="noopener noreferrer" class="">MetronInfo</a> v1.3. The <a href="https://github.com/Metron-Project/metroninfo/tree/master/drafts/v1.3" target="_blank" rel="noopener noreferrer" class="">draft schema</a> starts as a copy of v1.2, and so far the only change is adding VerseDB as an <code>informationSource</code>. If there's something you'd like to see in the next version of the schema, now's a good time to open an issue.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="tooling-releases">Tooling Releases<a href="https://metron-project.github.io/blog/november-2026-update#tooling-releases" class="hash-link" aria-label="Direct link to Tooling Releases" title="Direct link to Tooling Releases" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="mokkari-520">Mokkari 5.2.0<a href="https://metron-project.github.io/blog/november-2026-update#mokkari-520" class="hash-link" aria-label="Direct link to Mokkari 5.2.0" title="Direct link to Mokkari 5.2.0" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>5.1.0</strong> - Fixes <code>HeaderPacedRateLimiter</code> getting about one 429 response per burst window under steady load. Metron times a request from when it arrives, not when it was sent, so <code>HeaderPacedRateLimiter</code> and <code>RedisRateLimiter</code> now hold each request for 2 extra seconds beyond Metron's 60-second burst window. A 20-per-minute limit is now paced at about 19.4 requests per minute. The new <code>slack</code> argument changes the extra time. <code>HeaderPacedRateLimiter</code> also now waits for the burst window to reset when a response shows it's used up, as <code>RedisRateLimiter</code> already did. An invalid <code>burst_period</code> or <code>slack</code> now raises <code>ValueError</code>. Before, <code>burst_period=0</code> quietly turned off burst pacing. Also fixes <code>RedisRateLimiter</code> processes with different burst windows removing requests another process on the same account was still holding.</li>
+<li class=""><strong>5.2.0</strong> - Adds <code>Session.issues_by_cover_hash()</code>, which uses the new <a href="https://metron-project.github.io/blog/november-2026-update#find-issues-by-cover-image" class=""><code>cover_hash_near</code> filter</a> and returns each match with its distance from your hash, closest first. <code>hamming_distance()</code> and <code>is_cover_hash()</code> helpers are in <code>mokkari.utils</code>. Cover hash searches aren't cached, so they always reflect Metron's current covers. <code>Session</code>'s internals were split into smaller modules without changing the public API, though code that patches its private methods may need updating. Also fixes several edge cases:<!-- -->
+<ul>
+<li class="">A malformed <code>X-RateLimit-*</code> header, or a 429 whose <code>Retry-After</code> is a date, no longer raises <code>ValueError</code> and throws away a response that already arrived.</li>
+<li class=""><code>HeaderPacedRateLimiter</code> no longer re-applies an older response's rate limit state when a response has no rate limit headers.</li>
+<li class=""><code>publisher_patch()</code> no longer resets a publisher's country to <code>US</code> when you don't set one.</li>
+<li class=""><code>pull_list()</code> and <code>wish_list()</code> raise <code>ApiError</code> instead of <code>IndexError</code> when Metron returns an empty list.</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="metron-tagger-540">Metron-Tagger 5.4.0<a href="https://metron-project.github.io/blog/november-2026-update#metron-tagger-540" class="hash-link" aria-label="Direct link to Metron-Tagger 5.4.0" title="Direct link to Metron-Tagger 5.4.0" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>5.1.0</strong> - Matches wraparound covers. When a comic's cover is a two-page spread, Metron-Tagger now also hashes its front and back halves and compares them against Metron's single cover. The back half handles right-to-left books such as manga. Half covers need a closer match (6 bits instead of 10), so a back cover can't match the wrong issue without asking you first.</li>
+<li class=""><strong>5.2.0</strong> - Adds an optional <code>jxl</code> extra (<code>metron-tagger[jxl]</code>) for comics with JPEG XL pages. Without it, those comics couldn't be cover-matched or checked for duplicate pages. JPEG XL pages are always decoded at full size, so the duplicate page scan is slower for them. Use <code>--quick-duplicates</code> if that's a problem.</li>
+<li class=""><strong>5.3.0</strong> - Identifies comics by their cover first. For a comic without a Metron ID, Metron-Tagger now hashes its cover and searches with <a href="https://metron-project.github.io/blog/november-2026-update#find-issues-by-cover-image" class=""><code>cover_hash_near</code></a>, narrowed by the issue number and year from the filename. The closest match is accepted automatically when its series name agrees with the filename and it's clearly closer than the next result. Otherwise you choose from the results, closest first. The filename search is still used when the filename has no issue number or year, or nothing matches. In testing on 633 tagged comics, 632 matched automatically, all to the correct issue, compared with 617 using the filename search alone, and the prompts dropped from 15, some with up to 178 choices, to 1.<!-- -->
+<ul>
+<li class="">Updates to <a href="https://metron-project.github.io/blog/november-2026-update#darkseid-1000" class="">Darkseid 10.0.0</a>, which fixes online tagging missing a Metron ID stored only in <code>ComicInfo.xml</code>.</li>
+<li class="">Options that need <code>--comicinfo</code> and/or <code>--metroninfo</code> now stop with a usage error before anything runs, instead of partway through a run.</li>
+<li class=""><code>--migrate</code> no longer stops at the first invalid comic, and duplicate page removal no longer mixes up comics whose paths contain each other, like <code>a.cbz</code> and <code>ba.cbz</code>.</li>
+<li class="">A 401 error now tells you to check your API token, instead of your username and password.</li>
+<li class="">Each comic is opened once during online tagging instead of three times, which helps with CBR, CB7, and PDF files.</li>
+</ul>
+</li>
+<li class=""><strong>5.4.0</strong> - Searches on the series and title together. A filename like <code>Star Wars - The Fall of Kylo Ren 004</code> is split into the series "Star Wars" and the title "The Fall of Kylo Ren", and the filename search only sent the series, so it matched about 180 Star Wars #4 issues instead of <em>Star Wars: The Fall of Kylo Ren</em>. Metron-Tagger now tries the series and title together first, and falls back to the series alone if that finds nothing or none of the results' covers match. When you're asked to choose, the series and title results are listed first. Also updates to Mokkari 5.2.0.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="darkseid-1000">Darkseid 10.0.0<a href="https://metron-project.github.io/blog/november-2026-update#darkseid-1000" class="hash-link" aria-label="Direct link to Darkseid 10.0.0" title="Direct link to Darkseid 10.0.0" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>10.0.0</strong> - A major release that fixes a batch of bugs, some of which needed small API changes. Most code that only uses <code>Comic</code> won't need changes. See the <a href="https://github.com/Metron-Project/darkseid/releases/tag/v10.0.0" target="_blank" rel="noopener noreferrer" class="">migration notes</a> for the details.<!-- -->
+<ul>
+<li class=""><strong>Per-format metadata cache</strong> - Once one metadata format had been read, reading the other format from the same <code>Comic</code> returned the first format's data.</li>
+<li class=""><strong>Strict reads</strong> - <code>read_metadata(fmt, strict=True)</code> raises <code>ComicMetadataError</code> when a metadata file exists but can't be read or parsed. Before, broken XML looked the same as an empty file, and writing that result back could replace the archive's real metadata. The default is unchanged.</li>
+<li class=""><strong><code>write_metadata()</code> leaves your <code>Metadata</code> alone</strong> - It no longer fills in <code>page_count</code> and page sizes on the object you pass in. Read the metadata back if you need them.</li>
+<li class=""><strong>Missing list fields are empty lists</strong> - Missing genres, characters, credits, and similar fields now read as <code>[]</code> instead of <code>None</code>.</li>
+<li class=""><strong>Other fixes</strong> - <code>Metadata.overlay()</code> no longer drops prices and genres. Page lists no longer return pages in the wrong order after an unsorted call. Writing to an archive that only has <code>comicinfo.xml</code> now replaces it instead of leaving a stale copy. Page file sizes are recorded even without Pillow. <code>Comic</code> no longer catches every exception, so bugs in your code or a custom archiver aren't hidden.</li>
+</ul>
+</li>
+</ul>
+<p><a href="https://codeberg.org/bpepple/desaad" target="_blank" rel="noopener noreferrer" class="">Desaad</a> also gained JPEG XL support. Its page counts now include <code>.jxl</code> pages, and they can be opened in the reader.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="izaya-041">Izaya 0.4.1<a href="https://metron-project.github.io/blog/november-2026-update#izaya-041" class="hash-link" aria-label="Direct link to Izaya 0.4.1" title="Direct link to Izaya 0.4.1" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>0.1.0</strong> - First release.</li>
+<li class=""><strong>0.1.1</strong> - Fixes the white dropdown in dark mode.</li>
+<li class=""><strong>0.2.0</strong> - Adds <code>rank_fields</code>, so the closest matches aren't lost past <code>max_results</code>, and fixes the placeholder showing next to a single-value widget's selection.</li>
+<li class=""><strong>0.3.0</strong> - Adds <code>IZAYA_LOGIN_REQUIRED</code> to require a login for all lookup searches.</li>
+<li class=""><strong>0.4.0</strong> - Adds a <code>clean_query()</code> hook to <code>Lookup</code>, an example project, and <a href="https://izaya.readthedocs.io/" target="_blank" rel="noopener noreferrer" class="">documentation</a>. CI now also tests against MySQL and MariaDB.</li>
+<li class=""><strong>0.4.1</strong> - Adds an Italian translation. A field with <code>choices</code> no longer shows labels for submitted values it rejects.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="heggra-010">Heggra 0.1.0<a href="https://metron-project.github.io/blog/november-2026-update#heggra-010" class="hash-link" aria-label="Direct link to Heggra 0.1.0" title="Direct link to Heggra 0.1.0" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>0.1.0</strong> - First release of the <a href="https://metron-project.github.io/blog/november-2026-update#new-image-upload-widget" class="">upload widget</a>, with drag and drop, upload progress, image previews, a clear checkbox for optional fields, and an Italian translation. A <code>heggra_cleanup</code> command deletes uploads from forms that were never saved. See the <a href="https://heggra.readthedocs.io/" target="_blank" rel="noopener noreferrer" class="">documentation</a> for setup and styling.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="opencollective">OpenCollective<a href="https://metron-project.github.io/blog/november-2026-update#opencollective" class="hash-link" aria-label="Direct link to OpenCollective" title="Direct link to OpenCollective" translate="no">​</a></h2>
+<p>A huge thank you to everyone who has contributed to our <a href="https://opencollective.com/metron" target="_blank" rel="noopener noreferrer" class="">Open Collective</a>! Your support makes a real difference in keeping the Metron Project running and growing.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-your-contributions-support">What Your Contributions Support<a href="https://metron-project.github.io/blog/november-2026-update#what-your-contributions-support" class="hash-link" aria-label="Direct link to What Your Contributions Support" title="Direct link to What Your Contributions Support" translate="no">​</a></h3>
+<p>Funds from Open Collective go directly toward:</p>
+<ul>
+<li class=""><strong>Server hosting costs</strong> - Keeping the Metron website and API available</li>
+<li class=""><strong>Domain registration</strong> - Annual domain name renewals</li>
+<li class=""><strong>Future capacity increases</strong> - Scaling resources as the database and user base grows</li>
+</ul>
+<p>All expenses are transparent and publicly viewable on our <a href="https://opencollective.com/metron" target="_blank" rel="noopener noreferrer" class="">Open Collective page</a>, so you can see exactly where every dollar goes.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="support-the-project">Support the Project<a href="https://metron-project.github.io/blog/november-2026-update#support-the-project" class="hash-link" aria-label="Direct link to Support the Project" title="Direct link to Support the Project" translate="no">​</a></h3>
+<p>As covered in our <a class="" href="https://metron-project.github.io/blog/supporter-rate-limits">supporter rate limits post</a>, donors now automatically get an elevated daily API rate limit. Any contribution, at any tier, genuinely helps keep Metron free for the whole community. If you're using Metron commercially, see our <a class="" href="https://metron-project.github.io/blog/commercial-api-use">commercial use post</a> as well.</p>
+<hr>
+<p>Thanks to everyone who contributed issues, pull requests, and feedback this month. As always, the project is open source and community contributions are welcome.</p>]]></content:encoded>
+            <category>api</category>
+            <category>features</category>
+            <category>security</category>
+            <category>bugfix</category>
+            <category>opencollective</category>
+        </item>
         <item>
             <title><![CDATA[Captain America Volume Numbers Have Changed]]></title>
             <link>https://metron-project.github.io/blog/captain-america-volumes</link>
@@ -1526,111 +1722,6 @@ or start a <a href="https://github.com/Metron-Project/metroninfo/discussions" ta
             <category>comic</category>
             <category>metron</category>
             <category>scrobbling</category>
-        </item>
-        <item>
-            <title><![CDATA[December 2025 News]]></title>
-            <link>https://metron-project.github.io/blog/december-2025-update</link>
-            <guid>https://metron-project.github.io/blog/december-2025-update</guid>
-            <pubDate>Thu, 01 Jan 2026 12:26:00 GMT</pubDate>
-            <description><![CDATA[Monthly Statistics]]></description>
-            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="monthly-statistics">Monthly Statistics<a href="https://metron-project.github.io/blog/december-2025-update#monthly-statistics" class="hash-link" aria-label="Direct link to Monthly Statistics" title="Direct link to Monthly Statistics" translate="no">​</a></h2>
-<p>During December the <a href="https://metron.cloud/" target="_blank" rel="noopener noreferrer" class="">Metron Project</a> added the following to its database:</p>
-<ul>
-<li class="">Users: <strong>99</strong></li>
-<li class="">Issues: <strong>1,668</strong></li>
-<li class="">Creators: <strong>208</strong></li>
-<li class="">Characters: <strong>1,176</strong></li>
-</ul>
-<p>Thanks to everyone that contributed!</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="website-development">Website Development<a href="https://metron-project.github.io/blog/december-2025-update#website-development" class="hash-link" aria-label="Direct link to Website Development" title="Direct link to Website Development" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="-new-feature-user-collections">🎉 New Feature: User Collections<a href="https://metron-project.github.io/blog/december-2025-update#-new-feature-user-collections" class="hash-link" aria-label="Direct link to 🎉 New Feature: User Collections" title="Direct link to 🎉 New Feature: User Collections" translate="no">​</a></h3>
-<p>This month I added a User Collections system that lets you track your personal comic book collection. You can manage your collection by adding or removing issues, mark things as read, and track comic condition using the CGC grading scale (0.5 to 10.0). The grading system supports professional grading companies like CGC, CBCS, and PGX, as well as user-assessed grades for raw comics.</p>
-<p>There's also a star rating system (1-5 stars) for rating issues in your collection, format tracking for print and digital copies, and bulk operations to add entire series runs at once. If you're trying to complete runs, there's a missing issues tracker that shows you which issues you need and displays completion percentages for each series.</p>
-<p>The feature includes collection statistics with visual charts, advanced filtering options to search by series, publisher, format, read status, grade, and more. There are also read-only API endpoints for accessing your collection data and statistics, along with documentation to help you get started.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="-reading-lists-enhancements">📚 Reading Lists Enhancements<a href="https://metron-project.github.io/blog/december-2025-update#-reading-lists-enhancements" class="hash-link" aria-label="Direct link to 📚 Reading Lists Enhancements" title="Direct link to 📚 Reading Lists Enhancements" translate="no">​</a></h3>
-<p>Reading lists got some updates this month. You can now tag issues as Prologue, Core Issue, Tie-In, or Epilogue, with inline editing and visual badges to make it easier to see what's what. I also added a 5-star rating system for public reading lists, so you can see average ratings and filter lists by minimum rating.</p>
-<p>There's also story arc integration that lets you add all issues from a story arc to a reading list in one go, which should save some time. I created a "reading list editor" group for managing Metron's curated lists - this allows trusted users to help curate without needing full staff privileges. If you're interested in being part of this group, just let me know.</p>
-<p>The reading list API now supports browsing and retrieving lists with paginated results (50 items per page) and filtering options.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="-search--filtering-overhaul">🔍 Search &amp; Filtering Overhaul<a href="https://metron-project.github.io/blog/december-2025-update#-search--filtering-overhaul" class="hash-link" aria-label="Direct link to 🔍 Search &amp; Filtering Overhaul" title="Direct link to 🔍 Search &amp; Filtering Overhaul" translate="no">​</a></h3>
-<p>I spent some time improving the search functionality across the site. Series lists now support multi-word search with filters for type, publisher, imprint, year range, status, and volume. Issue lists have quick search with advanced filters for series info, dates, and IDs. Reading lists can be searched by name, creator, attribution source, and privacy status. User collections have quick search across series names and notes with multi-field filtering.</p>
-<p>All the search interfaces now have collapsible advanced filter sections, preserve your filter state, show active filter indicators, and have better empty states. I tried to keep the UI patterns consistent across all of them.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="-bug-fixes">🐛 Bug Fixes<a href="https://metron-project.github.io/blog/december-2025-update#-bug-fixes" class="hash-link" aria-label="Direct link to 🐛 Bug Fixes" title="Direct link to 🐛 Bug Fixes" translate="no">​</a></h3>
-<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="week-views-date-calculation-fix-437">Week Views Date Calculation Fix (#437)<a href="https://metron-project.github.io/blog/december-2025-update#week-views-date-calculation-fix-437" class="hash-link" aria-label="Direct link to Week Views Date Calculation Fix (#437)" title="Direct link to Week Views Date Calculation Fix (#437)" translate="no">​</a></h4>
-<p>Fixed a bug where WeekList, NextWeekList, and FutureList views were using class-level date calculations evaluated at import time. This meant the views would always show the same week (from when the server started) instead of updating dynamically. I moved the date calculations to per-request methods and switched to precise date range queries to fix this.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="-mobile-improvements">📱 Mobile Improvements<a href="https://metron-project.github.io/blog/december-2025-update#-mobile-improvements" class="hash-link" aria-label="Direct link to 📱 Mobile Improvements" title="Direct link to 📱 Mobile Improvements" translate="no">​</a></h3>
-<p>Fixed a few mobile-specific issues this month: filter buttons now work properly on mobile devices, improved the home page responsiveness, fixed layout issues in home.html, and cleaned up button layouts across collection and reading list views.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="-uiux-enhancements">🎨 UI/UX Enhancements<a href="https://metron-project.github.io/blog/december-2025-update#-uiux-enhancements" class="hash-link" aria-label="Direct link to 🎨 UI/UX Enhancements" title="Direct link to 🎨 UI/UX Enhancements" translate="no">​</a></h3>
-<p>Added a Reading List &amp; Collections section to the home page, made the first information card full width, and improved the overall layout for better visual hierarchy. I also spent time optimizing database queries - reading list detail views went from around 20 queries down to 4-6 by using better prefetching and annotation strategies. Collection detail views now show cover images and descriptions with lazy loading.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="-security--validation">🔒 Security &amp; Validation<a href="https://metron-project.github.io/blog/december-2025-update#-security--validation" class="hash-link" aria-label="Direct link to 🔒 Security &amp; Validation" title="Direct link to 🔒 Security &amp; Validation" translate="no">​</a></h3>
-<p>Improved permission checks across reading list operations.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="-technical-improvements">🔧 Technical Improvements<a href="https://metron-project.github.io/blog/december-2025-update#-technical-improvements" class="hash-link" aria-label="Direct link to 🔧 Technical Improvements" title="Direct link to 🔧 Technical Improvements" translate="no">​</a></h3>
-<p>Upgraded to Django 5.2.9 and added documentation for User Collections and Reading Lists, including user guides, technical documentation for developers, and API documentation. I also refactored and simplified some views with better inheritance patterns.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="looking-ahead">Looking Ahead<a href="https://metron-project.github.io/blog/december-2025-update#looking-ahead" class="hash-link" aria-label="Direct link to Looking Ahead" title="Direct link to Looking Ahead" translate="no">​</a></h3>
-<p>Now that User Collections is up and running and Reading Lists have been improved, the plan is to refine these features based on user feedback and explore additional integration opportunities.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="desaad-a-comic-book-library-management-system">Desaad: A Comic Book Library Management System<a href="https://metron-project.github.io/blog/december-2025-update#desaad-a-comic-book-library-management-system" class="hash-link" aria-label="Direct link to Desaad: A Comic Book Library Management System" title="Direct link to Desaad: A Comic Book Library Management System" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-is-desaad">What is Desaad?<a href="https://metron-project.github.io/blog/december-2025-update#what-is-desaad" class="hash-link" aria-label="Direct link to What is Desaad?" title="Direct link to What is Desaad?" translate="no">​</a></h3>
-<p><a href="https://codeberg.org/bpepple/desaad" target="_blank" rel="noopener noreferrer" class="">Desaad</a> is a self-hosted, web-based comic book library manager and reader built with Django that I've been working on over the past week or so. I created it to test and plan features for Metron that might be useful for other comic servers.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="key-features">Key Features<a href="https://metron-project.github.io/blog/december-2025-update#key-features" class="hash-link" aria-label="Direct link to Key Features" title="Direct link to Key Features" translate="no">​</a></h3>
-<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="library-management">Library Management<a href="https://metron-project.github.io/blog/december-2025-update#library-management" class="hash-link" aria-label="Direct link to Library Management" title="Direct link to Library Management" translate="no">​</a></h4>
-<p>Desaad imports CBZ, CBR, and PDF comic archives and automatically pulls metadata from MetronInfo.xml files - things like series information, publishers, creators, characters, teams, universes, and story arcs. I'm not planning to add ComicInfo.xml support, since there are a <em>lot</em> of comic servers that already do.</p>
-<p>It uses <a href="https://github.com/Metron-Project/darkseid" target="_blank" rel="noopener noreferrer" class="">Darkseid</a> for handling comic archives and extracting metadata.</p>
-<img src="https://metron-project.github.io/assets/images/series_detail-e5ce4009841cbaac64a189d34bdda318.png" alt="Screenshot of a Series Detail" style="max-width:100%;height:auto">
-<img src="https://metron-project.github.io/assets/images/issue_detail-df6c9afa99db335976863c860a7fe759.png" alt="Screenshot of a Issue Detail" style="max-width:100%;height:auto">
-<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="built-in-web-reader">Built-in Web Reader<a href="https://metron-project.github.io/blog/december-2025-update#built-in-web-reader" class="hash-link" aria-label="Direct link to Built-in Web Reader" title="Direct link to Built-in Web Reader" translate="no">​</a></h4>
-<p>The web reader uses <a href="https://htmx.org/" target="_blank" rel="noopener noreferrer" class="">HTMX</a> and automatically saves your reading position and progress, so you can pick up where you left off.</p>
-<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="reading-lists">Reading Lists<a href="https://metron-project.github.io/blog/december-2025-update#reading-lists" class="hash-link" aria-label="Direct link to Reading Lists" title="Direct link to Reading Lists" translate="no">​</a></h4>
-<p>You can import reading lists from <a href="https://metron.cloud/" target="_blank" rel="noopener noreferrer" class="">Metron</a> using the API. The feature automatically tracks which issues are in your library and shows you which ones you're missing.</p>
-<img src="https://metron-project.github.io/assets/images/reading_list-02c7e172bb3cc44846a964f0f89099d9.png" alt="Screenshot of a Reading List" style="max-width:100%;height:auto">
-<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="opds-12-catalog-support">OPDS 1.2 Catalog Support<a href="https://metron-project.github.io/blog/december-2025-update#opds-12-catalog-support" class="hash-link" aria-label="Direct link to OPDS 1.2 Catalog Support" title="Direct link to OPDS 1.2 Catalog Support" translate="no">​</a></h5>
-<p>You can access your comic library from mobile devices and e-readers using OPDS-compatible apps like Chunky Comic Reader (iOS), Panels (iOS), or Challenger Comics Viewer (Android).</p>
-<p>I tried testing it with the Challenger app, but their OPDS support doesn't seem to work and is still marked as Beta. If anyone wants to test with Chunky or Panels, I'd appreciate hearing how it goes.</p>
-<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="auto-import-functionality">Auto-Import Functionality<a href="https://metron-project.github.io/blog/december-2025-update#auto-import-functionality" class="hash-link" aria-label="Direct link to Auto-Import Functionality" title="Direct link to Auto-Import Functionality" translate="no">​</a></h4>
-<p>There's an import management command that you can run manually or set up to watch a directory for new comics.</p>
-<p>I haven't optimized it much yet - the most expensive part is cover extraction, which I'll probably move to a background task at some point. I deployed it on a spare <a href="https://www.gmktec.com/products/nucbox-g3-most-cost-effective-mini-pc-with-intel-n100-processor" target="_blank" rel="noopener noreferrer" class="">GMKtec NucBox G3</a> I had, and it took about 3 hours to import around 65,000 comics. Once I move cover extraction to a background task, I should be able to get that down to 1-2 hours.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="technical-foundation">Technical Foundation<a href="https://metron-project.github.io/blog/december-2025-update#technical-foundation" class="hash-link" aria-label="Direct link to Technical Foundation" title="Direct link to Technical Foundation" translate="no">​</a></h3>
-<p>Desaad is built on Django 6.0 with SQLite for simplicity (though I'll probably switch to PostgreSQL at some point since SQLite has some performance limitations and missing features). The frontend uses the Bulma CSS framework with HTMX, and comic processing is handled by the <a href="https://github.com/Metron-Project/darkseid" target="_blank" rel="noopener noreferrer" class="">Darkseid</a> library. It's container-ready with Podman support and systemd integration.</p>
-<p>It requires Python 3.13+ and uses the <a href="https://github.com/astral-sh/uv" target="_blank" rel="noopener noreferrer" class="">uv</a> package manager for dependency management.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="important-considerations">Important Considerations<a href="https://metron-project.github.io/blog/december-2025-update#important-considerations" class="hash-link" aria-label="Direct link to Important Considerations" title="Direct link to Important Considerations" translate="no">​</a></h3>
-<p>A few things to keep in mind about Desaad:</p>
-<ol>
-<li class="">
-<p><strong>Single Metadata Source</strong>: It assumes all your comics use metadata from a single source (Metron, Comic Vine, etc.). Mixed metadata sources aren't supported.</p>
-</li>
-<li class="">
-<p><strong>MetronInfo.xml Format</strong>: Only supports the MetronInfo.xml metadata specification. Your comics need metadata written by software that implements this spec.</p>
-</li>
-<li class="">
-<p><strong>Under Active Development</strong>: The project is still under construction and not ready for production use. Features and APIs will change.</p>
-</li>
-</ol>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="who-should-use-desaad">Who Should Use Desaad?<a href="https://metron-project.github.io/blog/december-2025-update#who-should-use-desaad" class="hash-link" aria-label="Direct link to Who Should Use Desaad?" title="Direct link to Who Should Use Desaad?" translate="no">​</a></h3>
-<p>Desaad might be a good fit if you're a developer or tester who prefers browser-based reading and wants to see possible new features like scrobbling. It works best if your collection uses metadata from a single source (Metron, Comic Vine, or Grand Comics Database). If your collection has mixed metadata from multiple sources, Desaad probably isn't the right tool for you.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="getting-started">Getting Started<a href="https://metron-project.github.io/blog/december-2025-update#getting-started" class="hash-link" aria-label="Direct link to Getting Started" title="Direct link to Getting Started" translate="no">​</a></h3>
-<p>Setting up Desaad is pretty straightforward:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain"># Clone the repository</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">git clone https://codeberg.org/bpepple/desaad.git</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">cd desaad</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"># Configure environment</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">cp .env.example .env</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"># Edit .env with your settings</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"># Install dependencies and setup</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">uv sync</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">uv run python manage.py migrate</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">uv run python manage.py createsuperuser</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">uv run python manage.py collectstatic</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"># Run the development server</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">uv run python manage.py runserver</span><br></div></code></pre></div></div>
-<p>For production deployments, there are Podman compose configurations with systemd service integration.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="container-deployment">Container Deployment<a href="https://metron-project.github.io/blog/december-2025-update#container-deployment" class="hash-link" aria-label="Direct link to Container Deployment" title="Direct link to Container Deployment" translate="no">​</a></h3>
-<p>If you're using Fedora Linux, the included Podman configuration should make deployment simple. It should work on other systems running Podman too, but I haven't tested that yet. To get started:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain"># Build and start</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">podman-compose up -d</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"># Create admin user</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">podman-compose exec web python manage.py createsuperuser</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"># Import comics</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">podman-compose exec web python manage.py import_comics</span><br></div></code></pre></div></div>
-<p>The application will be available at <code>http://localhost:9000</code>.</p>
-<p>There's more information in the <a href="https://codeberg.org/bpepple/desaad" target="_blank" rel="noopener noreferrer" class="">project's</a> README.md, including how to create <a href="https://systemd.io/" target="_blank" rel="noopener noreferrer" class="">systemd</a> service files.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="opencollective">OpenCollective<a href="https://metron-project.github.io/blog/december-2025-update#opencollective" class="hash-link" aria-label="Direct link to OpenCollective" title="Direct link to OpenCollective" translate="no">​</a></h2>
-<p>A huge thank you to everyone who has contributed to our <a href="https://opencollective.com/metron" target="_blank" rel="noopener noreferrer" class="">Open Collective</a>! Your support makes a real difference in keeping the Metron Project running and growing.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-your-contributions-support">What Your Contributions Support<a href="https://metron-project.github.io/blog/december-2025-update#what-your-contributions-support" class="hash-link" aria-label="Direct link to What Your Contributions Support" title="Direct link to What Your Contributions Support" translate="no">​</a></h3>
-<p>Funds from Open Collective go directly toward:</p>
-<ul>
-<li class=""><strong>Server hosting costs</strong> - Keeping the Metron website and API available</li>
-<li class=""><strong>Domain registration</strong> - Annual domain name renewals</li>
-<li class=""><strong>Future capacity increases</strong> - Scaling resources as the database and user base grows</li>
-</ul>
-<p>All expenses are transparent and publicly viewable on our <a href="https://opencollective.com/metron" target="_blank" rel="noopener noreferrer" class="">Open Collective page</a>, so you can see exactly where every dollar goes.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="support-the-project">Support the Project<a href="https://metron-project.github.io/blog/december-2025-update#support-the-project" class="hash-link" aria-label="Direct link to Support the Project" title="Direct link to Support the Project" translate="no">​</a></h3>
-<p>If you'd like to help keep the lights on and support continued development, contributions of any size are appreciated and help ensure Metron remains a free resource for the comic book community.</p>
-<p>Anyway, that's everything for this month! Take care.</p>]]></content:encoded>
-            <category>comic</category>
-            <category>metron</category>
-            <category>opencollective</category>
-            <category>api</category>
         </item>
     </channel>
 </rss>
