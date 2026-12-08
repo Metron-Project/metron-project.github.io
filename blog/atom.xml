@@ -2,11 +2,70 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://metron-project.github.io/blog</id>
     <title>The Metron Project Blog</title>
-    <updated>2026-12-01T00:00:00.000Z</updated>
+    <updated>2026-12-08T12:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://metron-project.github.io/blog"/>
     <subtitle>The Metron Project Blog</subtitle>
     <icon>https://metron-project.github.io/img/favicon.ico</icon>
+    <entry>
+        <title type="html"><![CDATA[Metron's New Contribution Review System]]></title>
+        <id>https://metron-project.github.io/blog/contribution-review-system</id>
+        <link href="https://metron-project.github.io/blog/contribution-review-system"/>
+        <updated>2026-12-08T12:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Last month we asked for feedback on a review system for contributions. Thanks to everyone who weighed in. The system is now live on Metron. This post covers how it works and what changes for you as a contributor.]]></summary>
+        <content type="html"><![CDATA[<p>Last month we asked for feedback on <a href="https://github.com/Metron-Project/metron/discussions/690" target="_blank" rel="noopener noreferrer" class="">a review system for contributions</a>. Thanks to everyone who weighed in. The system is now live on Metron. This post covers how it works and what changes for you as a contributor.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="why">Why<a href="https://metron-project.github.io/blog/contribution-review-system#why" class="hash-link" aria-label="Direct link to Why" title="Direct link to Why" translate="no">​</a></h2>
+<p>Until now, any edit from an activated account went live right away, and the only way to tell someone about a problem with their edit was by email. As more people contribute each month, that hasn't kept up. The review system has two goals: protect the quality of the data, and give contributors feedback on Metron itself so they can learn the <a href="https://metron.cloud/wiki/user-documentation/editing-guidelines/" target="_blank" rel="noopener noreferrer" class="">editing guidelines</a>.</p>
+<p>It only covers edits made on the website. API write access is still limited to a small trusted group.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-edits-are-handled">How Edits Are Handled<a href="https://metron-project.github.io/blog/contribution-review-system#how-edits-are-handled" class="hash-link" aria-label="Direct link to How Edits Are Handled" title="Direct link to How Edits Are Handled" translate="no">​</a></h2>
+<p>What happens to an edit depends on what's being edited and on the contributor's tier.</p>
+<ul>
+<li class=""><strong>Publishers, series, and imprints</strong> - Creating or editing one of these is always held until a reviewer approves it, no matter who makes the change. A single change to a publisher or series can update every issue under it and make API clients re-download all of them, so these changes are reviewed before they go live.</li>
+<li class=""><strong>Everything else</strong> - Issues, creators, characters, teams, and the rest depend on your tier:<!-- -->
+<ul>
+<li class=""><strong>T0</strong> - Edits are held until a reviewer approves them.</li>
+<li class=""><strong>T1</strong> - Edits go live right away and are reviewed afterwards. A reviewer can approve them or revert them.</li>
+<li class=""><strong>T2 and T3</strong> - Edits go live and don't need review.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Everyone except site admins starts at T0.</strong> That means for now, most edits will wait for approval before they show up on the site. As contributors build up approved edits and move to T1, this will happen less often.</p>
+<p>When a change is held, you'll see a "Submitted for review" message after saving. While a change to an object is waiting, nobody else can edit that object, and its page shows "Change pending review" in place of the Edit button. A new series that's still waiting for approval doesn't exist yet, so you can't add issues to it until it's approved. You can withdraw a held change of your own at any time.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="tiers-points-and-accuracy">Tiers, Points, and Accuracy<a href="https://metron-project.github.io/blog/contribution-review-system#tiers-points-and-accuracy" class="hash-link" aria-label="Direct link to Tiers, Points, and Accuracy" title="Direct link to Tiers, Points, and Accuracy" translate="no">​</a></h2>
+<p>Each contributor has points and an accuracy score, and together they set your tier.</p>
+<ul>
+<li class=""><strong>Points</strong> - When a reviewer approves your change, you get 1 point for each field you changed and 1 for each related record, such as a credit or variant, that you added, changed, or removed. Points never go down.</li>
+<li class=""><strong>Accuracy</strong> - Starts at 100. It goes up by 1 for every 100 points you earn, and goes down when:<!-- -->
+<ul>
+<li class="">a review of your change is rejected or reverted (−1)</li>
+<li class="">an approved change of yours is later flagged and found to be wrong (−2)</li>
+<li class="">a review decision you made is flagged and found to be wrong (−3)</li>
+</ul>
+</li>
+</ul>
+<table><thead><tr><th>Tier</th><th>Points</th><th>Accuracy</th><th>What it means</th></tr></thead><tbody><tr><td>T0</td><td>0</td><td>—</td><td>Edits are held until approved</td></tr><tr><td>T1</td><td>1,000</td><td>90+</td><td>Edits go live and are reviewed afterwards</td></tr><tr><td>T2</td><td>10,000</td><td>95+</td><td>Edits don't need review. Can review lower-impact changes</td></tr><tr><td>T3</td><td>50,000</td><td>95+</td><td>Can also review publisher, series, and imprint changes</td></tr></tbody></table>
+<p>Tiers can go down as well as up. If your accuracy drops below your tier's minimum, you'll move back down until it recovers. These numbers are a starting point and may be adjusted once we see how they work in practice.</p>
+<p>To start with, site admins are the only reviewers. More people will join them as contributors reach T2 and T3.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="feedback">Feedback<a href="https://metron-project.github.io/blog/contribution-review-system#feedback" class="hash-link" aria-label="Direct link to Feedback" title="Direct link to Feedback" translate="no">​</a></h2>
+<p>When reviewers reject or revert a change, they leave a comment explaining why. They can also pick from a list of common problems, such as cover date versus store date, credit roles, or reprints, each linking to the matching section of the editing guidelines. You can reply in the comments on the change.</p>
+<p>Once a change has been decided, its status and the review notes are shown in a new Review column on the object's history page, so other contributors can learn from them too. Changes that are still waiting are only visible to the contributor and the people who can review them.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="flags">Flags<a href="https://metron-project.github.io/blog/contribution-review-system#flags" class="hash-link" aria-label="Direct link to Flags" title="Direct link to Flags" translate="no">​</a></h2>
+<p>If you're T1 or above and you think an approved change or a review decision was wrong, you can flag it. Flags are resolved by T3 contributors and site admins who weren't involved in the change. If a flag on a change is upheld, the change can be reverted. If a flag on a review decision is upheld, any accuracy the contributor lost because of that decision is given back.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="notifications">Notifications<a href="https://metron-project.github.io/blog/contribution-review-system#notifications" class="hash-link" aria-label="Direct link to Notifications" title="Direct link to Notifications" translate="no">​</a></h2>
+<p>A bell in the navbar shows how many unread notifications you have. You'll be notified when your change is approved, rejected, or reverted, when someone comments on it, when it's flagged, and when your tier changes. If you'd prefer email, you can choose a daily or weekly digest under <strong>Review notification emails</strong> in your profile settings. It's off by default.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="your-contributions">Your Contributions<a href="https://metron-project.github.io/blog/contribution-review-system#your-contributions" class="hash-link" aria-label="Direct link to Your Contributions" title="Direct link to Your Contributions" translate="no">​</a></h2>
+<p>The new <strong>My contributions</strong> page, linked from your profile, shows your tier, points, accuracy, and how far you are from the next tier. It also lists your recent score changes and all of your submitted changes, with their status and any comments. Your tier is also shown as a badge on your profile.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="wrapping-up">Wrapping Up<a href="https://metron-project.github.io/blog/contribution-review-system#wrapping-up" class="hash-link" aria-label="Direct link to Wrapping Up" title="Direct link to Wrapping Up" translate="no">​</a></h2>
+<p>This is a big change to how Metron works, and there will be rough edges. Please be patient while reviewers work through the queue, especially in the first few weeks while everyone starts at T0. If you run into a bug or have suggestions, please open an <a href="https://github.com/Metron-Project/metron/issues" target="_blank" rel="noopener noreferrer" class="">issue on GitHub</a> or join the <a href="https://github.com/Metron-Project/metron/discussions/690" target="_blank" rel="noopener noreferrer" class="">discussion</a>.</p>
+<p>Thanks to everyone who contributes to Metron, and to those who helped shape this system.</p>]]></content>
+        <author>
+            <name>Brian Pepple</name>
+            <uri>https://github.com/bpepple</uri>
+        </author>
+        <category label="metron" term="metron"/>
+        <category label="database" term="database"/>
+        <category label="features" term="features"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[November 2026 Updates]]></title>
         <id>https://metron-project.github.io/blog/november-2026-update</id>
@@ -1746,60 +1805,5 @@ or start a <a href="https://github.com/Metron-Project/metroninfo/discussions" ta
         <category label="metron" term="metron"/>
         <category label="opencollective" term="opencollective"/>
         <category label="api" term="api"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Collection Scrobbling]]></title>
-        <id>https://metron-project.github.io/blog/collection-scrobbling</id>
-        <link href="https://metron-project.github.io/blog/collection-scrobbling"/>
-        <updated>2026-01-09T12:46:00.000Z</updated>
-        <summary type="html"><![CDATA[Introducing Collection Scrobbling]]></summary>
-        <content type="html"><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="introducing-collection-scrobbling">Introducing Collection Scrobbling<a href="https://metron-project.github.io/blog/collection-scrobbling#introducing-collection-scrobbling" class="hash-link" aria-label="Direct link to Introducing Collection Scrobbling" title="Direct link to Introducing Collection Scrobbling" translate="no">​</a></h2>
-<p>We've added a new scrobble endpoint to Metron that makes tracking your comic reading progress more convenient.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-is-scrobbling">What is Scrobbling?<a href="https://metron-project.github.io/blog/collection-scrobbling#what-is-scrobbling" class="hash-link" aria-label="Direct link to What is Scrobbling?" title="Direct link to What is Scrobbling?" translate="no">​</a></h3>
-<p>Scrobbling is a quick way to mark an issue as read via the API. The term comes from music services like Last.fm, where it refers to automatically tracking what you're listening to. For Metron, it means you can instantly log that you've finished reading a comic issue without navigating through the web interface.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-it-works">How It Works<a href="https://metron-project.github.io/blog/collection-scrobbling#how-it-works" class="hash-link" aria-label="Direct link to How It Works" title="Direct link to How It Works" translate="no">​</a></h3>
-<p>The new <code>/api/collection/scrobble/</code> endpoint accepts a simple POST request with an issue ID. When you scrobble an issue, Metron will:</p>
-<ul>
-<li class="">Mark the issue as read in your collection</li>
-<li class="">Record the exact date and time you finished it</li>
-<li class="">Optionally save a star rating (1-5)</li>
-<li class="">Automatically add the issue to your collection if it's not already there</li>
-</ul>
-<p>If the issue doesn't exist in your collection yet, scrobbling creates a new collection item with reasonable defaults (digital format, quantity of 1). If it's already in your collection, the endpoint just updates the read status and timestamp.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="why-we-built-this">Why We Built This<a href="https://metron-project.github.io/blog/collection-scrobbling#why-we-built-this" class="hash-link" aria-label="Direct link to Why We Built This" title="Direct link to Why We Built This" translate="no">​</a></h3>
-<p>The web interface works fine for managing your collection, but marking issues as read can feel cumbersome when you're actively reading. You have to navigate to the right page, find the issue, click edit, check the box, and save. That's several steps just to record something simple.</p>
-<p>Scrobbling reduces this to a single API call. This opens up possibilities for:</p>
-<ul>
-<li class=""><strong>Browser extensions</strong> that add a "mark as read" button to digital comic readers</li>
-<li class=""><strong>Mobile apps</strong> that track reading activity in the background</li>
-<li class=""><strong>Import scripts</strong> that bring in reading history from other services</li>
-<li class=""><strong>Reading tracker tools</strong> that focus specifically on logging your progress. If you are using <a href="https://codeberg.org/bpepple/desaad" target="_blank" rel="noopener noreferrer" class="">Dessad</a> this feature has already been added.</li>
-</ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="technical-changes">Technical Changes<a href="https://metron-project.github.io/blog/collection-scrobbling#technical-changes" class="hash-link" aria-label="Direct link to Technical Changes" title="Direct link to Technical Changes" translate="no">​</a></h3>
-<p>To support more precise tracking, we migrated the <code>date_read</code> field from <code>DateField</code> to <code>DateTimeField</code>. This means you can now track exactly when you finished reading an issue, not just which day. All existing data was preserved during the migration.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="reading-history">Reading History<a href="https://metron-project.github.io/blog/collection-scrobbling#reading-history" class="hash-link" aria-label="Direct link to Reading History" title="Direct link to Reading History" translate="no">​</a></h3>
-<p>Along with scrobbling, we added a reading history view that displays your recently-read comics in a timeline format. You can see:</p>
-<ul>
-<li class="">When you read each issue (with exact timestamps)</li>
-<li class="">Cover thumbnails for quick visual reference</li>
-<li class="">Format badges showing whether you read print or digital</li>
-<li class="">Your star ratings</li>
-</ul>
-<p>The full reading history is available at <code>/collection/history/</code>, and your user profile now shows your 10 most recent reads.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="getting-started">Getting Started<a href="https://metron-project.github.io/blog/collection-scrobbling#getting-started" class="hash-link" aria-label="Direct link to Getting Started" title="Direct link to Getting Started" translate="no">​</a></h3>
-<p>To scrobble an issue, make a POST request to <code>/api/collection/scrobble/</code>:</p>
-<div class="language-json codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-json codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">"issue_id"</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token number" style="color:#36acaa">12345</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">"date_read"</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">"2026-01-08T14:30:00Z"</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">"rating"</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token number" style="color:#36acaa">4</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token punctuation" style="color:#393A34">}</span><br></div></code></pre></div></div>
-<p>The <code>date_read</code> and <code>rating</code> fields are optional. If you omit <code>date_read</code>, it defaults to the current timestamp.</p>
-<p>Authentication is required (Basic Auth or session), and the endpoint respects collection privacy—you can only scrobble to your own collection.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="whats-next">What's Next<a href="https://metron-project.github.io/blog/collection-scrobbling#whats-next" class="hash-link" aria-label="Direct link to What's Next" title="Direct link to What's Next" translate="no">​</a></h3>
-<p>The scrobble endpoint provides a foundation for better reading tracking. We'd like to see what tools the community builds with it. If you create a browser extension, mobile app, or other integration, let us know.</p>
-<p>For complete API documentation, see the <a href="https://metron.cloud/wiki/user-documentation/user-collection/#wiki-toc-quick-scrobble-api" target="_blank" rel="noopener noreferrer" class="">User Collection Documentation</a>.</p>]]></content>
-        <author>
-            <name>Brian Pepple</name>
-            <uri>https://github.com/bpepple</uri>
-        </author>
-        <category label="comic" term="comic"/>
-        <category label="metron" term="metron"/>
-        <category label="scrobbling" term="scrobbling"/>
     </entry>
 </feed>
