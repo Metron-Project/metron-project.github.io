@@ -2,10 +2,10 @@
 slug: december-2026-update
 title: December 2026 Updates
 authors: [bpepple]
-tags: [features, database, bugfix, opencollective]
+tags: [api, features, database, bugfix, opencollective]
 date: 2027-01-01
 ---
-December saw the launch of Metron's contribution review system, along with fuller edit history for issues and a number of fixes to how history and modified dates are recorded. Here's the full rundown.
+December saw the launch of Metron's contribution review system, along with fuller edit history for issues, write access to reading lists through the API, faster pages across the site, and a number of fixes to how history and modified dates are recorded. There's also a new release of Mokkari. Here's the full rundown.
 
 <!-- truncate -->
 
@@ -28,6 +28,7 @@ Since then, the review page has picked up a few improvements:
 - **Image previews** - Changes to an image field show a thumbnail of the new image, linking to the full size, while the change is waiting for review.
 - **Comic Vine and GCD links** - A change to a Comic Vine or GCD ID shows each ID as a link to the page it points to, so reviewers can check it quickly.
 - **Discussion notifications** - A comment on a change used to notify only the contributor, so a contributor's reply reached nobody. Now everyone in the discussion is notified, including the reviewer and anyone else who has commented.
+- **Consistent results** - Approving, rejecting, withdrawing, or reverting a change that's already live now shows the result at the top of the page and refreshes it, just like a held change. Before, a rejection's comment on a live change didn't appear until the page was reloaded.
 
 ## More Complete Edit History
 
@@ -43,12 +44,48 @@ Several problems with the history pages were fixed along the way:
 
 Removing a link that didn't exist, such as taking a character off an issue it was never on, still marked the object as modified. API clients that sync with `modified_gt` would then download it again for no reason. Only objects that are actually linked or unlinked are now marked as modified. On the other hand, clearing all of an object's links didn't mark the unlinked objects as modified, which could leave cached API responses out of date. That's fixed too.
 
+## Reading List API
+
+Reading lists can now be built and edited through the API, so a script or reader app can manage your lists without the web forms. You can create, edit, and delete lists you own, and add, move, and remove their items:
+
+- `POST /api/reading_list/` creates a list.
+- `PATCH`, `PUT`, and `DELETE /api/reading_list/{id}/` edit or delete a list.
+- `POST /api/reading_list/{id}/items/add/` adds issues in reading order, at the end or the beginning of the list. Issues already on the list are skipped, and if any ID doesn't exist, nothing is added.
+- `PATCH /api/reading_list/{id}/items/{item_id}/update/` moves an item to a new position or changes its issue type.
+- `DELETE /api/reading_list/{id}/items/{item_id}/remove/` removes an item.
+
+Fields such as `list_type` and `issue_type` accept either the code (`TIE_IN`) or the label the read endpoints return (`Tie-In`), so a client can send back a value it read. The API allows only what the site allows, and a list you can't manage returns a 403. Members of the reading list editor group can now also read Metron's private lists through the API, as they already could on the site.
+
+## Reading List and Collection Fixes
+
+- **Issue order** - Adding a series or arc to a reading list sorted issue numbers as text, so `#10` could land before `#9` when they shared a cover date. Ranges could also skip an issue or include one outside the range. Issues are now ordered by cover date and then store date, and numeric ranges compare by value. Existing lists keep their current order.
+- **Collection ranges** - Adding a range of issues from a series to your collection had the same problem, and a range like `9`-`11` could add nothing at all. A start number greater than the end number is now rejected, and you're told when a range matches no issues.
+- **Read dates** - Adding a read older than your latest one overwrote the item's read date, and some edits left the read status out of step with its read dates. The read status now always follows the recorded read dates, and existing items have been corrected. Read dates and ratings also didn't update an item's modified date, so API clients syncing with `modified_gt` missed them.
+- **Editing collection items** - Saving any change to an item marked read, such as its quantity, recorded a new read. A read is now only recorded when you tick "read". Switching an item to an issue already in your collection now shows an error instead of failing.
+- **Reading charts** - The "Last 30 Days" and "Last 12 Months" charts showed the most recent days and months that had reads, so reads from years ago could appear. They now show only reads from those periods.
+- **Adding to the beginning of a list** - This is now much faster for long lists, and adding a series or arc now updates the list's modified date for API clients.
+
+## Faster Pages
+
+The collection, reading list, and main database parts of the site were reviewed for slow queries:
+
+- The first page of the reading lists went from about 157 ms to 8 ms, and the missing series page for large collections is about three times faster.
+- Series pages no longer load every issue in a series just to show the first cover.
+- Issue cards on series, arc, character, creator, team, and universe pages no longer run an extra query each to show the publisher.
+- The review pages run fewer queries, and a reviewer's view of a change went from 43 queries to 27.
+
+A few display bugs were fixed along the way. Publisher and imprint pages now show their number of series, universe pages show their number of issues and first appearance, and an issue's credits no longer merge two different creators who share a name.
+
 ## Behind the Scenes
 
 - **Django 6.1.4** - Metron was upgraded to Django 6.1.4.
 - **Thumbnail storage** - Thumbnail records moved from a separate Redis store to the database, using sorl-thumbnail's default store. sorl-thumbnail is deprecating every other store.
 
-<!-- TODO: Tooling Releases (no new releases of Mokkari, Metron-Tagger, Darkseid, Izaya, or Heggra so far this month) -->
+## Tooling Releases
+
+### Mokkari 5.3.0
+
+[Mokkari 5.3.0](https://github.com/Metron-Project/mokkari/releases/tag/v5.3.0) adds methods for the new reading list write endpoints, so you can create, edit, and delete reading lists and add, move, and remove their items from Python.
 
 ## OpenCollective
 
