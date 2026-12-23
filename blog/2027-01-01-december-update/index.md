@@ -2,10 +2,10 @@
 slug: december-2026-update
 title: December 2026 Updates
 authors: [bpepple]
-tags: [api, features, database, bugfix, opencollective]
+tags: [api, features, database, bugfix, wiki, mokkari, opencollective]
 date: 2027-01-01
 ---
-December saw the launch of Metron's contribution review system, along with fuller edit history for issues, write access to reading lists through the API, faster pages across the site, and a number of fixes to how history and modified dates are recorded. There's also a new release of Mokkari. Here's the full rundown.
+December saw the launch of Metron's contribution review system, along with fuller edit history for issues, write access to reading lists through the API, a site-wide notifications page, a major overhaul of the wiki, faster pages across the site, and a number of fixes to how history and modified dates are recorded. There are also two new releases of Mokkari. Here's the full rundown.
 
 <!-- truncate -->
 
@@ -29,6 +29,7 @@ Since then, the review page has picked up a few improvements:
 - **Comic Vine and GCD links** - A change to a Comic Vine or GCD ID shows each ID as a link to the page it points to, so reviewers can check it quickly.
 - **Discussion notifications** - A comment on a change used to notify only the contributor, so a contributor's reply reached nobody. Now everyone in the discussion is notified, including the reviewer and anyone else who has commented.
 - **Consistent results** - Approving, rejecting, withdrawing, or reverting a change that's already live now shows the result at the top of the page and refreshes it, just like a held change. Before, a rejection's comment on a live change didn't appear until the page was reloaded.
+- **Tidier pages** - The review queue now tells "no changes match these filters" apart from an empty queue, the queue and flag queue are easier to read on mobile, and review statuses use the same colors on every page.
 
 ## More Complete Edit History
 
@@ -54,6 +55,12 @@ Reading lists can now be built and edited through the API, so a script or reader
 - `PATCH /api/reading_list/{id}/items/{item_id}/update/` moves an item to a new position or changes its issue type.
 - `DELETE /api/reading_list/{id}/items/{item_id}/remove/` removes an item.
 
+Changing many items of a long list one request at a time was slow and could leave a list half-changed if a request failed, so there are also bulk endpoints. Each runs as a single all-or-nothing change:
+
+- `PUT /api/reading_list/{id}/items/order/` takes every item ID in its new order. Missing, unknown, or repeated IDs are rejected with a 400 naming them, which also stops an order built from an out-of-date read.
+- `PATCH /api/reading_list/{id}/items/update/` changes the issue type of several items at once.
+- `POST /api/reading_list/{id}/items/remove/` removes items by issue ID or item ID. IDs that aren't on the list are skipped and reported, so retrying is safe.
+
 Fields such as `list_type` and `issue_type` accept either the code (`TIE_IN`) or the label the read endpoints return (`Tie-In`), so a client can send back a value it read. The API allows only what the site allows, and a list you can't manage returns a 403. Members of the reading list editor group can now also read Metron's private lists through the API, as they already could on the site.
 
 ## Reading List and Collection Fixes
@@ -64,6 +71,33 @@ Fields such as `list_type` and `issue_type` accept either the code (`TIE_IN`) or
 - **Editing collection items** - Saving any change to an item marked read, such as its quantity, recorded a new read. A read is now only recorded when you tick "read". Switching an item to an issue already in your collection now shows an error instead of failing.
 - **Reading charts** - The "Last 30 Days" and "Last 12 Months" charts showed the most recent days and months that had reads, so reads from years ago could appear. They now show only reads from those periods.
 - **Adding to the beginning of a list** - This is now much faster for long lists, and adding a series or arc now updates the list's modified date for API clients.
+
+## Notifications
+
+Notifications now have a home of their own. Every logged-in user has a notification bell in the navbar and a page at [/notifications/](https://metron.cloud/notifications/), and the optional email digest covers every kind of notification rather than only reviews. Your existing digest setting carries over, and old links to `/review/notifications/` redirect to the new page.
+
+Review notifications are the first to use it, and wiki notifications, below, are the second.
+
+## Wiki Overhaul
+
+The [Metron wiki](https://metron.cloud/wiki/) is built on a copy of django-wiki that had fallen behind the rest of the site. It's now maintained as part of Metron itself, and it got a lot of attention this month:
+
+- **Watch articles** - A Watch button in the article menu lets you follow an article. You'll be notified when someone else edits, deletes, or restores it, or changes its attachments or images. Creating or editing an article watches it automatically.
+- **Matches the rest of the site** - Wiki pages now use the site's main layout, so they get the same navbar, messages, and light and dark themes as everything else.
+- **Smoother editing** - Revision diffs, previews, and the attachment search now load in place without a full page reload, and the attachment search updates as you type. The move page uses a simple list of pages, and only offers the ones you can move an article to.
+- **Faster pages** - An article page now runs the same small number of queries however many sub-articles it has. One with 10 children used to take as many as 114. Search and the deleted articles list were sped up too.
+- **Safer changes** - Switching to or merging a revision, restoring a deleted article, and changing images now require submitting a form, so following a link can no longer change an article. Revision diffs now require permission to read the article.
+- **Lost and found** - Deleting an article was meant to move its sub-articles to "lost and found", but they were deleted along with it. They're now moved as intended.
+- **History page fix** - Merging with, or switching to, older revisions on an article's history page silently did nothing. That's fixed.
+
+A number of wiki features that were never turned on, including its separate account pages and several unused plugins, have been removed.
+
+## API Fixes
+
+- **Errors instead of crashes** - Non-numeric IDs in some pull list and wish list URLs, and malformed store dates on the pull list issues endpoint, returned a 500 error. They now return a 404 or a 400 naming the problem.
+- **Consistent paging** - The wish list items, pull list series, and pull list issues results now have a stable order, so items can't repeat or go missing between pages.
+- **Pull list `add_series`** - A missing or invalid `series_id` now returns a 400 keyed by the field (`{"series_id": [...]}`), matching the collection and wish list endpoints, instead of `{"detail": ...}`. The API documentation also had `series_id` listed as a query parameter. It's a body field, as the endpoint has always expected.
+- **Faster collection listing** - Listing your collection through the API no longer runs an extra query for every item on the page.
 
 ## Faster Pages
 
@@ -80,12 +114,18 @@ A few display bugs were fixed along the way. Publisher and imprint pages now sho
 
 - **Django 6.1.4** - Metron was upgraded to Django 6.1.4.
 - **Thumbnail storage** - Thumbnail records moved from a separate Redis store to the database, using sorl-thumbnail's default store. sorl-thumbnail is deprecating every other store.
+- **Messages** - Warning messages now stay on the screen until you close them, instead of disappearing after five seconds, so it's harder to miss a warning such as an unsaved wiki edit. Notices across the site also use softer colors that are easier to read and follow the dark theme.
+- **Missing icons** - Two icons that never showed, on file upload fields and the "Check Your Email" page, have been replaced.
 
 ## Tooling Releases
 
 ### Mokkari 5.3.0
 
 [Mokkari 5.3.0](https://github.com/Metron-Project/mokkari/releases/tag/v5.3.0) adds methods for the new reading list write endpoints, so you can create, edit, and delete reading lists and add, move, and remove their items from Python.
+
+### Mokkari 5.4.0
+
+[Mokkari 5.4.0](https://github.com/Metron-Project/mokkari/releases/tag/v5.4.0) adds methods for the bulk reading list endpoints, so you can reorder a whole list, change several items' issue types, or remove many items in a single call.
 
 ## OpenCollective
 
