@@ -2,10 +2,10 @@
 slug: december-2026-update
 title: December 2026 Updates
 authors: [bpepple]
-tags: [api, features, database, bugfix, wiki, mokkari, opencollective]
+tags: [api, features, database, bugfix, wiki, mokkari, metron-tagger, darkseid, opencollective]
 date: 2027-01-01
 ---
-December saw the launch of Metron's contribution review system, along with fuller edit history for issues, write access to reading lists through the API, a site-wide notifications page, a major overhaul of the wiki, faster pages across the site, and a number of fixes to how history and modified dates are recorded. There are also two new releases of Mokkari. Here's the full rundown.
+December saw the launch of Metron's contribution review system, along with fuller edit history for issues, write access to reading lists through the API, a site-wide notifications page, a major overhaul of the wiki, faster pages across the site, and a number of fixes to how history and modified dates are recorded. There are also new releases of Mokkari, Metron-Tagger, and Darkseid. Here's the full rundown.
 
 <!-- truncate -->
 
@@ -40,6 +40,8 @@ Several problems with the history pages were fixed along the way:
 - **Reprints and associated series** - Linking issue A as a reprint of issue B only recorded the change on A. B's next unrelated edit then showed the link as if it had been made in that edit, by that editor. Both sides are now recorded.
 - **Changes made from the other side** - The same problem happened when a link was made from the related object, such as adding an issue to an arc from the arc. The issue's history now records the change.
 - **Readable names** - Reprint and associated series changes showed raw database rows instead of names, and links to objects that have since been deleted could vanish, making a removal look like no change. Deleted objects now show as `#<id> (deleted)`.
+- **Links credited to the wrong edit** - Objects that existed before Metron tracked history had a first record without their links, so their next edit looked as if it had added them all. Approving a trade paperback, for example, showed its reprinted issues' existing characters and teams as newly added, and reverting that change removed them. A change now covers only the links it made, and the latest history records have been corrected to match each object's current links.
+- **Deleting several objects at once** - When one deletion removed several objects linked to the same issue or series, the first history record showed all of the links being removed. Each record now shows only its own, so the deletions can be reverted separately without losing links.
 
 ## Fewer Unnecessary API Updates
 
@@ -114,7 +116,7 @@ A few display bugs were fixed along the way. Publisher and imprint pages now sho
 
 - **Django 6.1.4** - Metron was upgraded to Django 6.1.4.
 - **Thumbnail storage** - Thumbnail records moved from a separate Redis store to the database, using sorl-thumbnail's default store. sorl-thumbnail is deprecating every other store.
-- **Messages** - Warning messages now stay on the screen until you close them, instead of disappearing after five seconds, so it's harder to miss a warning such as an unsaved wiki edit. Notices across the site also use softer colors that are easier to read and follow the dark theme.
+- **Messages** - Warning messages now stay on the screen until you close them, instead of disappearing after five seconds, so it's harder to miss a warning such as an unsaved wiki edit. Notices across the site also use softer colors that are easier to read and follow the dark theme, and messages no longer cover the navbar when you scroll.
 - **Missing icons** - Two icons that never showed, on file upload fields and the "Check Your Email" page, have been replaced.
 
 ## Tooling Releases
@@ -126,6 +128,31 @@ A few display bugs were fixed along the way. Publisher and imprint pages now sho
 ### Mokkari 5.4.0
 
 [Mokkari 5.4.0](https://github.com/Metron-Project/mokkari/releases/tag/v5.4.0) adds methods for the bulk reading list endpoints, so you can reorder a whole list, change several items' issue types, or remove many items in a single call.
+
+### Mokkari 5.4.1
+
+[Mokkari 5.4.1](https://github.com/Metron-Project/mokkari/releases/tag/v5.4.1) is a bug fix release:
+
+- A connection that drops partway through a response now raises `ApiError`, like other connection problems, instead of an error from the underlying `requests` library.
+- Type checkers such as mypy now use Mokkari's type annotations.
+- Writes to the SQLite cache are faster.
+
+### Metron-Tagger 5.4.1
+
+[Metron-Tagger 5.4.1](https://github.com/Metron-Project/metron-tagger/releases/tag/v5.4.1) fixes several bugs, including some that could lose metadata:
+
+- **Duplicate page removal** - With `--comicinfo`, removing duplicate pages now keeps the page types, bookmarks, and other details of the remaining pages instead of resetting them. Only comics that had pages removed are updated, and a malformed `ComicInfo.xml` is reported and left alone instead of being overwritten with empty metadata.
+- **Exporting to CBZ** - Steps that run after `--export-to-cbz --delete-original`, such as tagging, renaming, and sorting, now use the new CBZ files instead of failing on the deleted originals.
+- **Dropped connections** - Losing the connection to Metron partway through a response no longer stops the run. The error is reported and tagging continues.
+
+### Darkseid 10.0.1
+
+[Darkseid 10.0.1](https://github.com/Metron-Project/darkseid/releases/tag/v10.0.1) is a bug fix and performance release:
+
+- An existing ZIP file is now kept if exporting another archive over it fails.
+- A price that can't be parsed in `MetronInfo.xml` is skipped instead of failing the whole read, and a damaged page in a CBZ returns `None` instead of raising an error.
+- Importing `darkseid.comic` takes about 70 ms instead of 240 ms, since the PDF, CB7, and XML schema libraries are now loaded only when they're needed.
+- Sizing pages and exporting now open each ZIP, TAR, or 7z archive once instead of once per page, and compiled schemas are reused between validations.
 
 ## OpenCollective
 
