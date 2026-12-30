@@ -94,6 +94,10 @@ The [Metron wiki](https://metron.cloud/wiki/) is built on a copy of django-wiki 
 
 A number of wiki features that were never turned on, including its separate account pages and several unused plugins, have been removed.
 
+## Variant Cover Limit
+
+An issue can now have at most 100 variant covers. The issue form sends several fields for each variant, so once an issue had about 125 of them, every attempt to edit it failed with an unexplained 400 error. Adding a variant past the limit now shows a clear message on the site, and returns a 400 naming the problem in the API. Issues already over 100 keep their variants, but can't gain more.
+
 ## API Fixes
 
 - **Errors instead of crashes** - Non-numeric IDs in some pull list and wish list URLs, and malformed store dates on the pull list issues endpoint, returned a 500 error. They now return a 404 or a 400 naming the problem.
