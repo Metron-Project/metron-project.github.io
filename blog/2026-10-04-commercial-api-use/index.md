@@ -16,10 +16,35 @@ Yes. Metron is run by volunteers and isn't a business, but that describes how th
 
 ## How Many Accounts Do I Need?
 
-It depends on who is using the data:
+> **Update (2027-01-01):** I've expanded this section, since it's still the question I'm asked most often.
 
-- **Apps used by many people** (for example, a mobile app, a desktop tagger, or a self-hosted server) need **each user to have their own Metron account**. Have your users sign in with their own account or API token. Don't ship your app with a single built-in account that all of your users share.
-- **A business using the data for itself** (for example, a comic shop updating its online store with data from Metron, or keeping its own stock records accurate) needs **one account**. That account is for the business, and every request it makes counts toward that account's limits.
+It depends on whose requests they are, not on whether your product is commercial or how big your company is:
+
+- **If your business looks up data for its own use, one account is enough.** It doesn't matter how many employees you have or how many customers see the results.
+- **If your customers or users look up data through your product, each of them needs their own account.** Don't ship your app with a single built-in account that everyone shares.
+
+Here's how that works out for common cases:
+
+| What you're building | Accounts needed |
+| --- | --- |
+| A comic shop adding Metron data to its online store or stock records | One for the shop |
+| An internal tool used by your staff | One for the business |
+| A website or service that imports Metron data into its own database and serves its users from that copy | One for the business |
+| A mobile app, desktop tagger, or self-hosted server that calls the Metron API | One for each user |
+| A hosted service that calls the Metron API whenever a user searches or scans a comic | One for each user |
+| Point-of-sale or inventory software sold to shops, where each shop looks up its own stock | One for each shop (not each employee) |
+
+If you're still not sure, ask yourself: **would adding more customers mean more requests to Metron?** If so, those customers should use their own accounts. If your own server fetches each record once and reuses it for everyone, one account is enough.
+
+### If Your Users Need Their Own Accounts
+
+Accounts are free. Ask each user to create one on [Metron](https://metron.cloud/), then add a setting to your software where they can enter their own [API token](/blog/token-authentication). Each user then gets their own rate limits, so one busy customer can't use up the allowance for everyone else.
+
+### If One Account Is Enough
+
+Keep the account's credentials on your server. Don't put them in a mobile app, a desktop program, or a web page's JavaScript, where anyone could extract them. If you show the data to other people, the [attribution and ShareAlike terms](#attribution-and-sharealike) still apply.
+
+### Rate Limits
 
 Rate limits apply per account. The standard limits are:
 
