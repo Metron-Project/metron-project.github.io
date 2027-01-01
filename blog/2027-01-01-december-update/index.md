@@ -5,7 +5,7 @@ authors: [bpepple]
 tags: [api, features, database, bugfix, wiki, mokkari, metron-tagger, darkseid, opencollective]
 date: 2027-01-01
 ---
-December saw the launch of Metron's contribution review system, along with fuller edit history for issues, write access to reading lists through the API, a site-wide notifications page, a major overhaul of the wiki, faster pages across the site, and a number of fixes to how history and modified dates are recorded. There are also new releases of Mokkari, Metron-Tagger, and Darkseid. Here's the full rundown.
+December was a busy month for the Metron Project, with new features, plenty of bug fixes, and performance improvements across the site, along with new releases of our tools. Here's the full rundown.
 
 <!-- truncate -->
 
@@ -13,11 +13,11 @@ December saw the launch of Metron's contribution review system, along with fulle
 
 During December the [Metron Project](https://metron.cloud/) added the following to its database:
 
-- Users: **TODO**
-- Issues: **TODO**
-- Creators: **TODO**
-- Characters: **TODO**
-- Reading Lists: **TODO**
+- Users: **846**
+- Issues: **2,091**
+- Creators: **462**
+- Characters: **766**
+- Reading Lists: **496**
 
 ## Contribution Review System
 
@@ -87,6 +87,7 @@ The [Metron wiki](https://metron.cloud/wiki/) is built on a copy of django-wiki 
 - **Watch articles** - A Watch button in the article menu lets you follow an article. You'll be notified when someone else edits, deletes, or restores it, or changes its attachments or images. Creating or editing an article watches it automatically.
 - **Matches the rest of the site** - Wiki pages now use the site's main layout, so they get the same navbar, messages, and light and dark themes as everything else.
 - **Smoother editing** - Revision diffs, previews, and the attachment search now load in place without a full page reload, and the attachment search updates as you type. The move page uses a simple list of pages, and only offers the ones you can move an article to.
+- **Italian translation** - The wiki's interface is now available in Italian, like the rest of the site.
 - **Faster pages** - An article page now runs the same small number of queries however many sub-articles it has. One with 10 children used to take as many as 114. Search and the deleted articles list were sped up too.
 - **Safer changes** - Switching to or merging a revision, restoring a deleted article, and changing images now require submitting a form, so following a link can no longer change an article. Revision diffs now require permission to read the article.
 - **Lost and found** - Deleting an article was meant to move its sub-articles to "lost and found", but they were deleted along with it. They're now moved as intended.
@@ -97,6 +98,20 @@ A number of wiki features that were never turned on, including its separate acco
 ## Variant Cover Limit
 
 An issue can now have at most 100 variant covers. The issue form sends several fields for each variant, so once an issue had about 125 of them, every attempt to edit it failed with an unexplained 400 error. Adding a variant past the limit now shows a clear message on the site, and returns a 400 naming the problem in the API. Issues already over 100 keep their variants, but can't gain more.
+
+## One Account per Gmail Inbox
+
+Gmail ignores dots and anything after a `+` in an address, and treats `gmail.com` and `googlemail.com` as the same, so one inbox could be used to register several accounts and get around the per-account API rate limits. Signing up with, or changing your email to, a variation of an address that's already registered is now rejected. Existing accounts aren't affected.
+
+Password resets now accept any variation of your Gmail address too, and the email still goes to the address on your account. Signups that were never activated also stop blocking an address once their activation link has expired.
+
+:::warning Reminder
+
+As covered in the [API guidelines](https://metron.cloud/wiki/api/api-guidelines/), creating multiple accounts to get around the rate limits isn't allowed, and anyone who does so will be permanently banned.
+
+The rate limits are there to maintain a good quality of service for all of our users, and we have better things to do with our time than deal with people trying to get around them. If you need a higher limit, [donors get an elevated daily rate limit](/blog/supporter-rate-limits).
+
+:::
 
 ## API Fixes
 
