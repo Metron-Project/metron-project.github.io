@@ -4,10 +4,169 @@
         <title>The Metron Project Blog</title>
         <link>https://metron-project.github.io/blog</link>
         <description>The Metron Project Blog</description>
-        <lastBuildDate>Tue, 08 Dec 2026 12:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
+        <item>
+            <title><![CDATA[December 2026 Updates]]></title>
+            <link>https://metron-project.github.io/blog/december-2026-update</link>
+            <guid>https://metron-project.github.io/blog/december-2026-update</guid>
+            <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+            <description><![CDATA[December was a busy month for the Metron Project, with new features, plenty of bug fixes, and performance improvements across the site, along with new releases of our tools. Here's the full rundown.]]></description>
+            <content:encoded><![CDATA[<p>December was a busy month for the Metron Project, with new features, plenty of bug fixes, and performance improvements across the site, along with new releases of our tools. Here's the full rundown.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="monthly-statistics">Monthly Statistics<a href="https://metron-project.github.io/blog/december-2026-update#monthly-statistics" class="hash-link" aria-label="Direct link to Monthly Statistics" title="Direct link to Monthly Statistics" translate="no">​</a></h2>
+<p>During December the <a href="https://metron.cloud/" target="_blank" rel="noopener noreferrer" class="">Metron Project</a> added the following to its database:</p>
+<ul>
+<li class="">Users: <strong>846</strong></li>
+<li class="">Issues: <strong>2,091</strong></li>
+<li class="">Creators: <strong>462</strong></li>
+<li class="">Characters: <strong>766</strong></li>
+<li class="">Reading Lists: <strong>496</strong></li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="contribution-review-system">Contribution Review System<a href="https://metron-project.github.io/blog/december-2026-update#contribution-review-system" class="hash-link" aria-label="Direct link to Contribution Review System" title="Direct link to Contribution Review System" translate="no">​</a></h2>
+<p>The <a href="https://github.com/Metron-Project/metron/discussions/690" target="_blank" rel="noopener noreferrer" class="">review system for contributions</a> we asked for feedback on last month is now live. Thanks to everyone who weighed in. The <a class="" href="https://metron-project.github.io/blog/contribution-review-system">announcement post</a> covers how it works: which edits are held for approval, tiers, points and accuracy, flags, feedback, and notifications.</p>
+<p>Since then, the review page has picked up a few improvements:</p>
+<ul>
+<li class=""><strong>Image previews</strong> - Changes to an image field show a thumbnail of the new image, linking to the full size, while the change is waiting for review.</li>
+<li class=""><strong>Comic Vine and GCD links</strong> - A change to a Comic Vine or GCD ID shows each ID as a link to the page it points to, so reviewers can check it quickly.</li>
+<li class=""><strong>Discussion notifications</strong> - A comment on a change used to notify only the contributor, so a contributor's reply reached nobody. Now everyone in the discussion is notified, including the reviewer and anyone else who has commented.</li>
+<li class=""><strong>Consistent results</strong> - Approving, rejecting, withdrawing, or reverting a change that's already live now shows the result at the top of the page and refreshes it, just like a held change. Before, a rejection's comment on a live change didn't appear until the page was reloaded.</li>
+<li class=""><strong>Tidier pages</strong> - The review queue now tells "no changes match these filters" apart from an empty queue, the queue and flag queue are easier to read on mobile, and review statuses use the same colors on every page.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="more-complete-edit-history">More Complete Edit History<a href="https://metron-project.github.io/blog/december-2026-update#more-complete-edit-history" class="hash-link" aria-label="Direct link to More Complete Edit History" title="Direct link to More Complete Edit History" translate="no">​</a></h2>
+<p>To give reviewers a full picture of every change, history tracking has been added to <strong>variants</strong>, <strong>credits</strong>, and <strong>attributions</strong>. Variant cover changes now appear on an issue's history page alongside its other edits, with a column showing which item changed.</p>
+<p>Several problems with the history pages were fixed along the way:</p>
+<ul>
+<li class=""><strong>Reprints and associated series</strong> - Linking issue A as a reprint of issue B only recorded the change on A. B's next unrelated edit then showed the link as if it had been made in that edit, by that editor. Both sides are now recorded.</li>
+<li class=""><strong>Changes made from the other side</strong> - The same problem happened when a link was made from the related object, such as adding an issue to an arc from the arc. The issue's history now records the change.</li>
+<li class=""><strong>Readable names</strong> - Reprint and associated series changes showed raw database rows instead of names, and links to objects that have since been deleted could vanish, making a removal look like no change. Deleted objects now show as <code>#&lt;id&gt; (deleted)</code>.</li>
+<li class=""><strong>Links credited to the wrong edit</strong> - Objects that existed before Metron tracked history had a first record without their links, so their next edit looked as if it had added them all. Approving a trade paperback, for example, showed its reprinted issues' existing characters and teams as newly added, and reverting that change removed them. A change now covers only the links it made, and the latest history records have been corrected to match each object's current links.</li>
+<li class=""><strong>Deleting several objects at once</strong> - When one deletion removed several objects linked to the same issue or series, the first history record showed all of the links being removed. Each record now shows only its own, so the deletions can be reverted separately without losing links.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fewer-unnecessary-api-updates">Fewer Unnecessary API Updates<a href="https://metron-project.github.io/blog/december-2026-update#fewer-unnecessary-api-updates" class="hash-link" aria-label="Direct link to Fewer Unnecessary API Updates" title="Direct link to Fewer Unnecessary API Updates" translate="no">​</a></h2>
+<p>Removing a link that didn't exist, such as taking a character off an issue it was never on, still marked the object as modified. API clients that sync with <code>modified_gt</code> would then download it again for no reason. Only objects that are actually linked or unlinked are now marked as modified. On the other hand, clearing all of an object's links didn't mark the unlinked objects as modified, which could leave cached API responses out of date. That's fixed too.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="reading-list-api">Reading List API<a href="https://metron-project.github.io/blog/december-2026-update#reading-list-api" class="hash-link" aria-label="Direct link to Reading List API" title="Direct link to Reading List API" translate="no">​</a></h2>
+<p>Reading lists can now be built and edited through the API, so a script or reader app can manage your lists without the web forms. You can create, edit, and delete lists you own, and add, move, and remove their items:</p>
+<ul>
+<li class=""><code>POST /api/reading_list/</code> creates a list.</li>
+<li class=""><code>PATCH</code>, <code>PUT</code>, and <code>DELETE /api/reading_list/{id}/</code> edit or delete a list.</li>
+<li class=""><code>POST /api/reading_list/{id}/items/add/</code> adds issues in reading order, at the end or the beginning of the list. Issues already on the list are skipped, and if any ID doesn't exist, nothing is added.</li>
+<li class=""><code>PATCH /api/reading_list/{id}/items/{item_id}/update/</code> moves an item to a new position or changes its issue type.</li>
+<li class=""><code>DELETE /api/reading_list/{id}/items/{item_id}/remove/</code> removes an item.</li>
+</ul>
+<p>Changing many items of a long list one request at a time was slow and could leave a list half-changed if a request failed, so there are also bulk endpoints. Each runs as a single all-or-nothing change:</p>
+<ul>
+<li class=""><code>PUT /api/reading_list/{id}/items/order/</code> takes every item ID in its new order. Missing, unknown, or repeated IDs are rejected with a 400 naming them, which also stops an order built from an out-of-date read.</li>
+<li class=""><code>PATCH /api/reading_list/{id}/items/update/</code> changes the issue type of several items at once.</li>
+<li class=""><code>POST /api/reading_list/{id}/items/remove/</code> removes items by issue ID or item ID. IDs that aren't on the list are skipped and reported, so retrying is safe.</li>
+</ul>
+<p>Fields such as <code>list_type</code> and <code>issue_type</code> accept either the code (<code>TIE_IN</code>) or the label the read endpoints return (<code>Tie-In</code>), so a client can send back a value it read. The API allows only what the site allows, and a list you can't manage returns a 403. Members of the reading list editor group can now also read Metron's private lists through the API, as they already could on the site.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="reading-list-and-collection-fixes">Reading List and Collection Fixes<a href="https://metron-project.github.io/blog/december-2026-update#reading-list-and-collection-fixes" class="hash-link" aria-label="Direct link to Reading List and Collection Fixes" title="Direct link to Reading List and Collection Fixes" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Issue order</strong> - Adding a series or arc to a reading list sorted issue numbers as text, so <code>#10</code> could land before <code>#9</code> when they shared a cover date. Ranges could also skip an issue or include one outside the range. Issues are now ordered by cover date and then store date, and numeric ranges compare by value. Existing lists keep their current order.</li>
+<li class=""><strong>Collection ranges</strong> - Adding a range of issues from a series to your collection had the same problem, and a range like <code>9</code>-<code>11</code> could add nothing at all. A start number greater than the end number is now rejected, and you're told when a range matches no issues.</li>
+<li class=""><strong>Read dates</strong> - Adding a read older than your latest one overwrote the item's read date, and some edits left the read status out of step with its read dates. The read status now always follows the recorded read dates, and existing items have been corrected. Read dates and ratings also didn't update an item's modified date, so API clients syncing with <code>modified_gt</code> missed them.</li>
+<li class=""><strong>Editing collection items</strong> - Saving any change to an item marked read, such as its quantity, recorded a new read. A read is now only recorded when you tick "read". Switching an item to an issue already in your collection now shows an error instead of failing.</li>
+<li class=""><strong>Reading charts</strong> - The "Last 30 Days" and "Last 12 Months" charts showed the most recent days and months that had reads, so reads from years ago could appear. They now show only reads from those periods.</li>
+<li class=""><strong>Adding to the beginning of a list</strong> - This is now much faster for long lists, and adding a series or arc now updates the list's modified date for API clients.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="notifications">Notifications<a href="https://metron-project.github.io/blog/december-2026-update#notifications" class="hash-link" aria-label="Direct link to Notifications" title="Direct link to Notifications" translate="no">​</a></h2>
+<p>Notifications now have a home of their own. Every logged-in user has a notification bell in the navbar and a page at <a href="https://metron.cloud/notifications/" target="_blank" rel="noopener noreferrer" class="">/notifications/</a>, and the optional email digest covers every kind of notification rather than only reviews. Your existing digest setting carries over, and old links to <code>/review/notifications/</code> redirect to the new page.</p>
+<p>Review notifications are the first to use it, and wiki notifications, below, are the second.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="wiki-overhaul">Wiki Overhaul<a href="https://metron-project.github.io/blog/december-2026-update#wiki-overhaul" class="hash-link" aria-label="Direct link to Wiki Overhaul" title="Direct link to Wiki Overhaul" translate="no">​</a></h2>
+<p>The <a href="https://metron.cloud/wiki/" target="_blank" rel="noopener noreferrer" class="">Metron wiki</a> is built on a copy of django-wiki that had fallen behind the rest of the site. It's now maintained as part of Metron itself, and it got a lot of attention this month:</p>
+<ul>
+<li class=""><strong>Watch articles</strong> - A Watch button in the article menu lets you follow an article. You'll be notified when someone else edits, deletes, or restores it, or changes its attachments or images. Creating or editing an article watches it automatically.</li>
+<li class=""><strong>Matches the rest of the site</strong> - Wiki pages now use the site's main layout, so they get the same navbar, messages, and light and dark themes as everything else.</li>
+<li class=""><strong>Smoother editing</strong> - Revision diffs, previews, and the attachment search now load in place without a full page reload, and the attachment search updates as you type. The move page uses a simple list of pages, and only offers the ones you can move an article to.</li>
+<li class=""><strong>Italian translation</strong> - The wiki's interface is now available in Italian, like the rest of the site.</li>
+<li class=""><strong>Faster pages</strong> - An article page now runs the same small number of queries however many sub-articles it has. One with 10 children used to take as many as 114. Search and the deleted articles list were sped up too.</li>
+<li class=""><strong>Safer changes</strong> - Switching to or merging a revision, restoring a deleted article, and changing images now require submitting a form, so following a link can no longer change an article. Revision diffs now require permission to read the article.</li>
+<li class=""><strong>Lost and found</strong> - Deleting an article was meant to move its sub-articles to "lost and found", but they were deleted along with it. They're now moved as intended.</li>
+<li class=""><strong>History page fix</strong> - Merging with, or switching to, older revisions on an article's history page silently did nothing. That's fixed.</li>
+</ul>
+<p>A number of wiki features that were never turned on, including its separate account pages and several unused plugins, have been removed.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="variant-cover-limit">Variant Cover Limit<a href="https://metron-project.github.io/blog/december-2026-update#variant-cover-limit" class="hash-link" aria-label="Direct link to Variant Cover Limit" title="Direct link to Variant Cover Limit" translate="no">​</a></h2>
+<p>An issue can now have at most 100 variant covers. The issue form sends several fields for each variant, so once an issue had about 125 of them, every attempt to edit it failed with an unexplained 400 error. Adding a variant past the limit now shows a clear message on the site, and returns a 400 naming the problem in the API. Issues already over 100 keep their variants, but can't gain more.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="one-account-per-gmail-inbox">One Account per Gmail Inbox<a href="https://metron-project.github.io/blog/december-2026-update#one-account-per-gmail-inbox" class="hash-link" aria-label="Direct link to One Account per Gmail Inbox" title="Direct link to One Account per Gmail Inbox" translate="no">​</a></h2>
+<p>Gmail ignores dots and anything after a <code>+</code> in an address, and treats <code>gmail.com</code> and <code>googlemail.com</code> as the same, so one inbox could be used to register several accounts and get around the per-account API rate limits. Signing up with, or changing your email to, a variation of an address that's already registered is now rejected. Existing accounts aren't affected.</p>
+<p>Password resets now accept any variation of your Gmail address too, and the email still goes to the address on your account. Signups that were never activated also stop blocking an address once their activation link has expired.</p>
+<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>Reminder</div><div class="admonitionContent_BuS1"><p>As covered in the <a href="https://metron.cloud/wiki/api/api-guidelines/" target="_blank" rel="noopener noreferrer" class="">API guidelines</a>, creating multiple accounts to get around the rate limits isn't allowed, and anyone who does so will be permanently banned.</p><p>The rate limits are there to maintain a good quality of service for all of our users, and we have better things to do with our time than deal with people trying to get around them. If you need a higher limit, <a class="" href="https://metron-project.github.io/blog/supporter-rate-limits">donors get an elevated daily rate limit</a>.</p></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="api-fixes">API Fixes<a href="https://metron-project.github.io/blog/december-2026-update#api-fixes" class="hash-link" aria-label="Direct link to API Fixes" title="Direct link to API Fixes" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Errors instead of crashes</strong> - Non-numeric IDs in some pull list and wish list URLs, and malformed store dates on the pull list issues endpoint, returned a 500 error. They now return a 404 or a 400 naming the problem.</li>
+<li class=""><strong>Consistent paging</strong> - The wish list items, pull list series, and pull list issues results now have a stable order, so items can't repeat or go missing between pages.</li>
+<li class=""><strong>Pull list <code>add_series</code></strong> - A missing or invalid <code>series_id</code> now returns a 400 keyed by the field (<code>{"series_id": [...]}</code>), matching the collection and wish list endpoints, instead of <code>{"detail": ...}</code>. The API documentation also had <code>series_id</code> listed as a query parameter. It's a body field, as the endpoint has always expected.</li>
+<li class=""><strong>Faster collection listing</strong> - Listing your collection through the API no longer runs an extra query for every item on the page.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="faster-pages">Faster Pages<a href="https://metron-project.github.io/blog/december-2026-update#faster-pages" class="hash-link" aria-label="Direct link to Faster Pages" title="Direct link to Faster Pages" translate="no">​</a></h2>
+<p>The collection, reading list, and main database parts of the site were reviewed for slow queries:</p>
+<ul>
+<li class="">The first page of the reading lists went from about 157 ms to 8 ms, and the missing series page for large collections is about three times faster.</li>
+<li class="">Series pages no longer load every issue in a series just to show the first cover.</li>
+<li class="">Issue cards on series, arc, character, creator, team, and universe pages no longer run an extra query each to show the publisher.</li>
+<li class="">The review pages run fewer queries, and a reviewer's view of a change went from 43 queries to 27.</li>
+</ul>
+<p>A few display bugs were fixed along the way. Publisher and imprint pages now show their number of series, universe pages show their number of issues and first appearance, and an issue's credits no longer merge two different creators who share a name.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="behind-the-scenes">Behind the Scenes<a href="https://metron-project.github.io/blog/december-2026-update#behind-the-scenes" class="hash-link" aria-label="Direct link to Behind the Scenes" title="Direct link to Behind the Scenes" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Django 6.1.4</strong> - Metron was upgraded to Django 6.1.4.</li>
+<li class=""><strong>Thumbnail storage</strong> - Thumbnail records moved from a separate Redis store to the database, using sorl-thumbnail's default store. sorl-thumbnail is deprecating every other store.</li>
+<li class=""><strong>Messages</strong> - Warning messages now stay on the screen until you close them, instead of disappearing after five seconds, so it's harder to miss a warning such as an unsaved wiki edit. Notices across the site also use softer colors that are easier to read and follow the dark theme, and messages no longer cover the navbar when you scroll.</li>
+<li class=""><strong>Missing icons</strong> - Two icons that never showed, on file upload fields and the "Check Your Email" page, have been replaced.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="tooling-releases">Tooling Releases<a href="https://metron-project.github.io/blog/december-2026-update#tooling-releases" class="hash-link" aria-label="Direct link to Tooling Releases" title="Direct link to Tooling Releases" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="mokkari-530">Mokkari 5.3.0<a href="https://metron-project.github.io/blog/december-2026-update#mokkari-530" class="hash-link" aria-label="Direct link to Mokkari 5.3.0" title="Direct link to Mokkari 5.3.0" translate="no">​</a></h3>
+<p><a href="https://github.com/Metron-Project/mokkari/releases/tag/v5.3.0" target="_blank" rel="noopener noreferrer" class="">Mokkari 5.3.0</a> adds methods for the new reading list write endpoints, so you can create, edit, and delete reading lists and add, move, and remove their items from Python.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="mokkari-540">Mokkari 5.4.0<a href="https://metron-project.github.io/blog/december-2026-update#mokkari-540" class="hash-link" aria-label="Direct link to Mokkari 5.4.0" title="Direct link to Mokkari 5.4.0" translate="no">​</a></h3>
+<p><a href="https://github.com/Metron-Project/mokkari/releases/tag/v5.4.0" target="_blank" rel="noopener noreferrer" class="">Mokkari 5.4.0</a> adds methods for the bulk reading list endpoints, so you can reorder a whole list, change several items' issue types, or remove many items in a single call.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="mokkari-541">Mokkari 5.4.1<a href="https://metron-project.github.io/blog/december-2026-update#mokkari-541" class="hash-link" aria-label="Direct link to Mokkari 5.4.1" title="Direct link to Mokkari 5.4.1" translate="no">​</a></h3>
+<p><a href="https://github.com/Metron-Project/mokkari/releases/tag/v5.4.1" target="_blank" rel="noopener noreferrer" class="">Mokkari 5.4.1</a> is a bug fix release:</p>
+<ul>
+<li class="">A connection that drops partway through a response now raises <code>ApiError</code>, like other connection problems, instead of an error from the underlying <code>requests</code> library.</li>
+<li class="">Type checkers such as mypy now use Mokkari's type annotations.</li>
+<li class="">Writes to the SQLite cache are faster.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="metron-tagger-541">Metron-Tagger 5.4.1<a href="https://metron-project.github.io/blog/december-2026-update#metron-tagger-541" class="hash-link" aria-label="Direct link to Metron-Tagger 5.4.1" title="Direct link to Metron-Tagger 5.4.1" translate="no">​</a></h3>
+<p><a href="https://github.com/Metron-Project/metron-tagger/releases/tag/v5.4.1" target="_blank" rel="noopener noreferrer" class="">Metron-Tagger 5.4.1</a> fixes several bugs, including some that could lose metadata:</p>
+<ul>
+<li class=""><strong>Duplicate page removal</strong> - With <code>--comicinfo</code>, removing duplicate pages now keeps the page types, bookmarks, and other details of the remaining pages instead of resetting them. Only comics that had pages removed are updated, and a malformed <code>ComicInfo.xml</code> is reported and left alone instead of being overwritten with empty metadata.</li>
+<li class=""><strong>Exporting to CBZ</strong> - Steps that run after <code>--export-to-cbz --delete-original</code>, such as tagging, renaming, and sorting, now use the new CBZ files instead of failing on the deleted originals.</li>
+<li class=""><strong>Dropped connections</strong> - Losing the connection to Metron partway through a response no longer stops the run. The error is reported and tagging continues.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="darkseid-1001">Darkseid 10.0.1<a href="https://metron-project.github.io/blog/december-2026-update#darkseid-1001" class="hash-link" aria-label="Direct link to Darkseid 10.0.1" title="Direct link to Darkseid 10.0.1" translate="no">​</a></h3>
+<p><a href="https://github.com/Metron-Project/darkseid/releases/tag/v10.0.1" target="_blank" rel="noopener noreferrer" class="">Darkseid 10.0.1</a> is a bug fix and performance release:</p>
+<ul>
+<li class="">An existing ZIP file is now kept if exporting another archive over it fails.</li>
+<li class="">A price that can't be parsed in <code>MetronInfo.xml</code> is skipped instead of failing the whole read, and a damaged page in a CBZ returns <code>None</code> instead of raising an error.</li>
+<li class="">Importing <code>darkseid.comic</code> takes about 70 ms instead of 240 ms, since the PDF, CB7, and XML schema libraries are now loaded only when they're needed.</li>
+<li class="">Sizing pages and exporting now open each ZIP, TAR, or 7z archive once instead of once per page, and compiled schemas are reused between validations.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="opencollective">OpenCollective<a href="https://metron-project.github.io/blog/december-2026-update#opencollective" class="hash-link" aria-label="Direct link to OpenCollective" title="Direct link to OpenCollective" translate="no">​</a></h2>
+<p>A huge thank you to everyone who has contributed to our <a href="https://opencollective.com/metron" target="_blank" rel="noopener noreferrer" class="">Open Collective</a>! Your support makes a real difference in keeping the Metron Project running and growing.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-your-contributions-support">What Your Contributions Support<a href="https://metron-project.github.io/blog/december-2026-update#what-your-contributions-support" class="hash-link" aria-label="Direct link to What Your Contributions Support" title="Direct link to What Your Contributions Support" translate="no">​</a></h3>
+<p>Funds from Open Collective go directly toward:</p>
+<ul>
+<li class=""><strong>Server hosting costs</strong> - Keeping the Metron website and API available</li>
+<li class=""><strong>Domain registration</strong> - Annual domain name renewals</li>
+<li class=""><strong>Future capacity increases</strong> - Scaling resources as the database and user base grows</li>
+</ul>
+<p>All expenses are transparent and publicly viewable on our <a href="https://opencollective.com/metron" target="_blank" rel="noopener noreferrer" class="">Open Collective page</a>, so you can see exactly where every dollar goes.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="support-the-project">Support the Project<a href="https://metron-project.github.io/blog/december-2026-update#support-the-project" class="hash-link" aria-label="Direct link to Support the Project" title="Direct link to Support the Project" translate="no">​</a></h3>
+<p>As covered in our <a class="" href="https://metron-project.github.io/blog/supporter-rate-limits">supporter rate limits post</a>, donors now automatically get an elevated daily API rate limit. Any contribution, at any tier, genuinely helps keep Metron free for the whole community. If you're using Metron commercially, see our <a class="" href="https://metron-project.github.io/blog/commercial-api-use">commercial use post</a> as well.</p>
+<hr>
+<p>Thanks to everyone who contributed issues, pull requests, and feedback this month, and happy holidays! As always, the project is open source and community contributions are welcome.</p>]]></content:encoded>
+            <category>api</category>
+            <category>features</category>
+            <category>database</category>
+            <category>bugfix</category>
+            <category>wiki</category>
+            <category>mokkari</category>
+            <category>metron-tagger</category>
+            <category>darkseid</category>
+            <category>opencollective</category>
+        </item>
         <item>
             <title><![CDATA[Metron's New Contribution Review System]]></title>
             <link>https://metron-project.github.io/blog/contribution-review-system</link>
@@ -1594,132 +1753,6 @@ or start a <a href="https://github.com/Metron-Project/metroninfo/discussions" ta
 </ul>
 <p>All expenses are transparent and publicly viewable on our <a href="https://opencollective.com/metron" target="_blank" rel="noopener noreferrer" class="">Open Collective page</a>, so you can see exactly where every dollar goes.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="support-the-project">Support the Project<a href="https://metron-project.github.io/blog/february-2026-update#support-the-project" class="hash-link" aria-label="Direct link to Support the Project" title="Direct link to Support the Project" translate="no">​</a></h3>
-<p>If you'd like to help keep the lights on and support continued development, contributions of any size are appreciated and help ensure Metron remains a free resource for the comic book community.</p>
-<p>Anyway, that's everything for this month! Take care.</p>]]></content:encoded>
-            <category>comic</category>
-            <category>metron</category>
-            <category>opencollective</category>
-            <category>api</category>
-        </item>
-        <item>
-            <title><![CDATA[January 2026 News]]></title>
-            <link>https://metron-project.github.io/blog/january-2026-update</link>
-            <guid>https://metron-project.github.io/blog/january-2026-update</guid>
-            <pubDate>Sun, 01 Feb 2026 12:26:00 GMT</pubDate>
-            <description><![CDATA[Monthly Statistics]]></description>
-            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="monthly-statistics">Monthly Statistics<a href="https://metron-project.github.io/blog/january-2026-update#monthly-statistics" class="hash-link" aria-label="Direct link to Monthly Statistics" title="Direct link to Monthly Statistics" translate="no">​</a></h2>
-<p>During January the <a href="https://metron.cloud/" target="_blank" rel="noopener noreferrer" class="">Metron Project</a> added the following to its database:</p>
-<ul>
-<li class="">Users: <strong>169</strong></li>
-<li class="">Issues: <strong>2,238</strong></li>
-<li class="">Creators: <strong>395</strong></li>
-<li class="">Characters: <strong>1,430</strong></li>
-</ul>
-<p>Thanks to everyone that contributed!</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="website-updates">Website Updates<a href="https://metron-project.github.io/blog/january-2026-update#website-updates" class="hash-link" aria-label="Direct link to Website Updates" title="Direct link to Website Updates" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="new-features">New Features<a href="https://metron-project.github.io/blog/january-2026-update#new-features" class="hash-link" aria-label="Direct link to New Features" title="Direct link to New Features" translate="no">​</a></h3>
-<p><strong>Scrobble API Support</strong></p>
-<p>A new <code>/scrobble</code> endpoint allows users to quickly mark issues as read via the API with optional rating and timestamp. This enables integration with third-party reading apps and automated tracking workflows. The <code>date_read</code> field was migrated from a date to datetime for more precise tracking.</p>
-<p><strong>Reading History</strong></p>
-<p>Users can now view their reading history in a timeline layout with daily grouping. Recent reading activity also appears on user profile pages.</p>
-<p><strong>Multiple Read Dates</strong></p>
-<p>Collection items now support tracking multiple read dates, since comic issues are often re-read over time. The UI includes HTMX-powered controls for adding and removing read dates directly from the detail page.</p>
-<p><strong>Community View</strong></p>
-<p>User profiles now use username-based URLs (<code>/accounts/username/</code>) instead of numeric IDs. A new user list view with search functionality was added, making it easier to find and view other community members.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="improvements">Improvements<a href="https://metron-project.github.io/blog/january-2026-update#improvements" class="hash-link" aria-label="Direct link to Improvements" title="Direct link to Improvements" translate="no">​</a></h3>
-<p><strong>HTMX Migration</strong></p>
-<p>Significant portions of the frontend JavaScript have been replaced with HTMX:</p>
-<ul>
-<li class="">Global HTMX import in the base template</li>
-<li class="">Navbar burger menu converted to HTMX</li>
-<li class="">File upload handlers simplified with inline onchange attributes</li>
-<li class="">Notification dismissals now use HTMX</li>
-<li class="">Modal dialogs for read date deletion converted to HTMX</li>
-<li class="">Removed several legacy JavaScript files (jquery.formset.js, bulma-modal.js, bulma-navbar-burger.js, bulma-notifications.js)</li>
-</ul>
-<p><strong>Auto-Dismissing Notifications</strong></p>
-<p>Non-error notifications now automatically disappear after 5 seconds. Error messages remain visible until manually dismissed.</p>
-<p><strong>Issue Autocomplete Search</strong></p>
-<p>The issue autocomplete now supports more flexible searching:</p>
-<ul>
-<li class="">Search terms can be in any order ("Spider Amazing" matches "Amazing Spider-Man")</li>
-<li class="">Series year filtering using parentheses (e.g., "Speed Racer (2025) #4")</li>
-</ul>
-<p><strong>Email Compatibility for Account Activation</strong></p>
-<p>Updated how Metron sends account activation emails to ensure they display correctly across all major email clients.</p>
-<p>The changes include:</p>
-<ul>
-<li class=""><strong>Multipart emails</strong>: Activation emails now send both HTML and plain text versions, ensuring users can read them regardless of their email client settings</li>
-<li class=""><strong>Universal styling</strong>: Replaced CSS stylesheets with inline styles, since Gmail and Outlook strip CSS from the <code>&lt;head&gt;</code> section</li>
-<li class=""><strong>Table-based layout</strong>: Switched from div-based layouts to tables for consistent rendering in older email clients</li>
-<li class=""><strong>Better color support</strong>: Removed CSS gradients in favor of solid colors for Outlook compatibility</li>
-<li class=""><strong>Web-safe fonts</strong>: Now using Arial and Helvetica instead of system fonts for cross-platform consistency</li>
-</ul>
-<p>These updates should ensure new users have a smooth onboarding experience, regardless of whether they use Gmail, Outlook, Apple Mail, or any other email client.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="bug-fixes">Bug Fixes<a href="https://metron-project.github.io/blog/january-2026-update#bug-fixes" class="hash-link" aria-label="Direct link to Bug Fixes" title="Direct link to Bug Fixes" translate="no">​</a></h3>
-<ul>
-<li class="">Fixed duplicate issue creation race condition—users now see a friendly error instead of a 500 error</li>
-<li class="">Fixed SlugRedirectView when requesting non-existent items</li>
-<li class="">Fixed success message formatting in user account activation</li>
-<li class="">Fixed sequential read date deletion (HTMX event handlers now reinitialize properly after content swaps)</li>
-</ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="infrastructure">Infrastructure<a href="https://metron-project.github.io/blog/january-2026-update#infrastructure" class="hash-link" aria-label="Direct link to Infrastructure" title="Direct link to Infrastructure" translate="no">​</a></h3>
-<ul>
-<li class="">Updated to Django 5.2.10</li>
-<li class="">Removed request for GitHub stars from the welcome flow</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="desaad-updates">Desaad Updates<a href="https://metron-project.github.io/blog/january-2026-update#desaad-updates" class="hash-link" aria-label="Direct link to Desaad Updates" title="Direct link to Desaad Updates" translate="no">​</a></h2>
-<p>The following changes were made to <a href="https://codeberg.org/bpepple/desaad" target="_blank" rel="noopener noreferrer" class="">Desaad</a>.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="scrobbling-to-metron">Scrobbling to Metron<a href="https://metron-project.github.io/blog/january-2026-update#scrobbling-to-metron" class="hash-link" aria-label="Direct link to Scrobbling to Metron" title="Direct link to Scrobbling to Metron" translate="no">​</a></h3>
-<p>Issue scrobbling was added this month, and more information on it can be found in this <a class="" href="https://metron-project.github.io/blog/collection-scrobbling">blog post</a>.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="database-migration-to-postgresql">Database Migration to PostgreSQL<a href="https://metron-project.github.io/blog/january-2026-update#database-migration-to-postgresql" class="hash-link" aria-label="Direct link to Database Migration to PostgreSQL" title="Direct link to Database Migration to PostgreSQL" translate="no">​</a></h3>
-<p>The application has migrated from SQLite to PostgreSQL. This followed an initial attempt to improve SQLite concurrency with WAL mode and retry logic, but PostgreSQL proved to be a better fit for handling concurrent operations during comic imports while the web server is running.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="reader-improvements">Reader Improvements<a href="https://metron-project.github.io/blog/january-2026-update#reader-improvements" class="hash-link" aria-label="Direct link to Reader Improvements" title="Direct link to Reader Improvements" translate="no">​</a></h3>
-<p>The comic reader received several updates:</p>
-<ul>
-<li class="">Added previous/next issue navigation for reading through a series</li>
-<li class="">Added gesture hints overlay to help users discover touch controls</li>
-<li class="">Implemented browser caching for page images with proper HTTP cache headers (ETag, Cache-Control)</li>
-<li class="">Improved performance by using the stored page count from the database rather than reading from the archive each time</li>
-<li class="">Added customizable auto-hide delay for reader controls</li>
-</ul>
-<p>After testing both approaches, the reader reverted to using base64 image data instead of image URLs, as this provided a better reading experience.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="background-task-processing">Background Task Processing<a href="https://metron-project.github.io/blog/january-2026-update#background-task-processing" class="hash-link" aria-label="Direct link to Background Task Processing" title="Direct link to Background Task Processing" translate="no">​</a></h3>
-<p>The app now uses Django 6.0's Tasks framework with django-tasks[rq] for several operations:</p>
-<ul>
-<li class=""><strong>Reading list imports</strong> now run asynchronously with status polling via HTMX</li>
-<li class=""><strong>Cover extraction</strong> is deferred to a background queue, making initial imports faster</li>
-<li class=""><strong>Missing reading list items</strong> are automatically linked when matching issues are imported</li>
-</ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="metron-integration">Metron Integration<a href="https://metron-project.github.io/blog/january-2026-update#metron-integration" class="hash-link" aria-label="Direct link to Metron Integration" title="Direct link to Metron Integration" translate="no">​</a></h3>
-<p>A new <code>import_reading_status</code> management command allows users to sync their reading history from their Metron collection. This imports completion status and ratings for issues that match by Metron ID. Currently, it only imports the read status, but in the near future it will add the dates the issues were read on also.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="htmx-adoption">HTMX Adoption<a href="https://metron-project.github.io/blog/january-2026-update#htmx-adoption" class="hash-link" aria-label="Direct link to HTMX Adoption" title="Direct link to HTMX Adoption" translate="no">​</a></h3>
-<p>Replaced JavaScript with HTMX in several places:</p>
-<ul>
-<li class="">Notification dismiss buttons</li>
-<li class="">Reading list detail page (delete modal, hide/show missing toggle)</li>
-<li class="">Navbar burger menu</li>
-</ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="other-changes">Other Changes<a href="https://metron-project.github.io/blog/january-2026-update#other-changes" class="hash-link" aria-label="Direct link to Other Changes" title="Direct link to Other Changes" translate="no">​</a></h3>
-<ul>
-<li class="">Added sorl-thumbnail with Redis cache backend for cover images</li>
-<li class="">Added cover images to the series list view</li>
-<li class="">Added a home view showing next unread issues for started series</li>
-<li class="">Added completion indicators to reading list overview</li>
-<li class="">Added django-debug-toolbar for development</li>
-<li class="">Various container and deployment fixes</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="opencollective">OpenCollective<a href="https://metron-project.github.io/blog/january-2026-update#opencollective" class="hash-link" aria-label="Direct link to OpenCollective" title="Direct link to OpenCollective" translate="no">​</a></h2>
-<p>A huge thank you to everyone who has contributed to our <a href="https://opencollective.com/metron" target="_blank" rel="noopener noreferrer" class="">Open Collective</a>! Your support makes a real difference in keeping the Metron Project running and growing.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-your-contributions-support">What Your Contributions Support<a href="https://metron-project.github.io/blog/january-2026-update#what-your-contributions-support" class="hash-link" aria-label="Direct link to What Your Contributions Support" title="Direct link to What Your Contributions Support" translate="no">​</a></h3>
-<p>Funds from Open Collective go directly toward:</p>
-<ul>
-<li class=""><strong>Server hosting costs</strong> - Keeping the Metron website and API available</li>
-<li class=""><strong>Domain registration</strong> - Annual domain name renewals</li>
-<li class=""><strong>Future capacity increases</strong> - Scaling resources as the database and user base grows</li>
-</ul>
-<p>All expenses are transparent and publicly viewable on our <a href="https://opencollective.com/metron" target="_blank" rel="noopener noreferrer" class="">Open Collective page</a>, so you can see exactly where every dollar goes.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="support-the-project">Support the Project<a href="https://metron-project.github.io/blog/january-2026-update#support-the-project" class="hash-link" aria-label="Direct link to Support the Project" title="Direct link to Support the Project" translate="no">​</a></h3>
 <p>If you'd like to help keep the lights on and support continued development, contributions of any size are appreciated and help ensure Metron remains a free resource for the comic book community.</p>
 <p>Anyway, that's everything for this month! Take care.</p>]]></content:encoded>
             <category>comic</category>
